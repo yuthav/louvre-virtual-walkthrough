@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Le Louvre Studio — Diagram Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;500;700&family=Carlito:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0B1F3A;--gold:#C9A227;--paper:#F7F5EF;--sheet:#FFFFFF;--ink:#1B2638;--muted:#5B6577;--rule:#E3DED0;--wash:#F6EFD3;--pos:#2E7D5B;--neg:#B3261E;--later:#8A93A3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e8e4da;padding:22px;font-family:"Carlito",Calibri,"Segoe UI",sans-serif;color:var(--ink);line-height:1.5}
+  .frame{max-width:1100px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);box-shadow:0 18px 50px rgba(11,31,58,.14)}
+  header.band{background:var(--navy);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:14px}
+  header.band img{width:34px;height:34px;background:#fff;border-radius:6px;padding:4px}
+  header.band .t{font-family:"Caladea",Cambria,Georgia,serif;font-size:22px;letter-spacing:.1em}
+  header.band .t b{color:var(--gold)}
+  header.band .rev{margin-left:auto;font-size:11px;color:#c4cedd}
+  .lead{padding:16px 24px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+  section{padding:20px 24px;border-bottom:1px solid var(--rule)}
+  section:last-of-type{border-bottom:0}
+  h2{font-family:"Caladea",Cambria,Georgia,serif;font-size:23px;font-weight:500;color:var(--navy)}
+  .claim{font-size:13px;font-weight:700;margin:6px 0 12px;color:var(--ink)}
+  .diagram{overflow-x:auto;background:var(--sheet);border:1px solid var(--rule);padding:12px}
+  pre.mermaid{margin:0;min-width:660px;font-family:"Carlito",Calibri,sans-serif;font-size:13px}
+  .notes{margin:10px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}
+  .notes li{margin:3px 0}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 24px;background:var(--wash);border-bottom:1px solid var(--rule);font-size:11px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .chip{width:16px;height:12px;border:1px solid var(--navy);display:inline-block}
+  .chip.core{background:var(--navy)} .chip.gold{background:var(--wash);border-color:var(--gold)}
+  .chip.blocked{background:#FBE9E7;border-color:var(--neg);border-style:dashed}
+  .chip.later{background:#fff;border-color:var(--later);border-style:dashed}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;background:var(--sheet)}
+  th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--wash);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .table-wrap{overflow-x:auto}
+  .warn{font-size:11px;color:var(--muted);margin-top:10px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="band">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS8AAAAzCAYAAADGvY6MAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjk5MmYwMGYxLWNiNmEtNDA0MC1iMDg1LTdjNGY0YjJlZWRkOQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNosIFqpVsIpIyBmhEQB74aFAAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6MGJhNDBhZWYtOTA5Ni00YzVjLWEyYzItN2Y0ZTQ5Y2VlZDEwbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaLV93KzojkYgYFFZRDxsvU0AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIEkVoPc3xMtqBIR4ZSbPGWZHEusYshLuidRvQbsaDiNUpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2iegVaMQCRm6+reAqHmwRunAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFgg4fNYh4FxVasAh9v6g2jC4284KzuQ6H8/do0CMfTjIuVkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo5OTJmMDBmMS1jYjZhLTQwNDAtYjA4NS03YzRmNGIyZWVkZDkvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDozMTEzN2MzMi0wZmVkLTRiNjEtOWNkNy03YzczN2IzMmY3MzRyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggSRWg9zfEy2oEhHhlJs8ZZkcS6xiyEu6J1G9BuxoOI1SiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIA4BJsFqj9tnc5M2+vwrM0+qZRSnekZdL+K0P5a8W4rJomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIJnkMu/t4nJ6WQC1ncyCF12eWJusG0t5k1rAVSFbHBt1dGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="" />
+    <div class="t">LOUVRE <b>STUDIO</b></div>
+    <div class="rev">Synergetics · Diagram set · Revision 1 · 2026-12-02</div>
+  </header>
+
+  <div class="legend">
+    <span><i class="chip core"></i>Core component</span>
+    <span><i class="chip gold"></i>Contract or supported record</span>
+    <span><i class="chip blocked"></i>Deliberately blocked</span>
+    <span><i class="chip later"></i>Planned for later</span>
+  </div>
+  <div class="lead">These pictures describe the intended production design at 2026-12-02. The cloud views are targets, not built infrastructure; their service choices are ours and must be confirmed by whoever owns the cloud.</div>
+
+  <!-- 1 ARCHITECTURE -->
+  <section>
+    <h2>1 · Architecture</h2>
+    <p class="claim">Every path passes one guard and exchanges one document shape: the gallery document.</p>
+    <div class="diagram"><pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Carlito, Calibri, sans-serif","primaryColor":"#FFFFFF","primaryBorderColor":"#0B1F3A","primaryTextColor":"#1B2638","lineColor":"#0B1F3A","clusterBkg":"#F3F0E6","clusterBorder":"#C9BF9E","edgeLabelBackground":"#FFFFFF"}}}%%
+flowchart TB
+  subgraph Client["Client surfaces"]
+    A["Owner editor"]
+    B["Public gallery page"]
+  end
+  subgraph Core["Core"]
+    G["Entitlement and consent guard"]
+    C["Gallery document - single contract"]
+    R["Renderer"]
+  end
+  subgraph Stores["Stores"]
+    DB[("Upstash Redis")]
+    BL[("Vercel Blob")]
+    ST[("Stripe")]
+  end
+  A -->|"session and consent"| G
+  B -->|"slug read"| G
+  G -->|"allowed call"| C
+  C -->|"same document"| R
+  R -->|"owner view"| A
+  R -->|"read-only view"| B
+  C -->|"store document"| DB
+  C -->|"asset references"| BL
+  R -->|"asset bytes via route"| BL
+  ST -->|"verified webhook"| G
+  G -->|"plan state"| DB
+  classDef core fill:#0B1F3A,stroke:#0B1F3A,color:#FFFFFF
+  classDef gold fill:#F6EFD3,stroke:#C9A227,color:#1B2638
+  class G,R core
+  class C gold
+    </pre></div>
+    <ul class="notes">
+      <li>The guard sits in front of every mutating call; it fails closed when billing or consent state cannot be read.</li>
+      <li>The renderer never invents content: owner and public views differ only by edit controls.</li>
+      <li>Stripe reaches the guard through a signature-verified webhook, never through the browser.</li>
+    </ul>
+  </section>
+
+  <!-- 2 SYSTEM -->
+  <section>
+    <h2>2 · System</h2>
+    <p class="claim">Each outside party has an explicit give and get; blocked and later paths are drawn as dashed boxes.</p>
+    <div class="diagram"><pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Carlito, Calibri, sans-serif","primaryColor":"#FFFFFF","primaryBorderColor":"#0B1F3A","primaryTextColor":"#1B2638","lineColor":"#0B1F3A","clusterBkg":"#F3F0E6","clusterBorder":"#C9BF9E","edgeLabelBackground":"#FFFFFF"}}}%%
+flowchart LR
+  U["Visitor or owner"] -->|"credentials and photos"| S["Service"]
+  S -->|"session and views"| U
+  ST["Stripe"] -->|"webhook events"| S
+  S -->|"checkout and portal"| ST
+  DB["Upstash Redis"] -->|"documents and plans"| S
+  S -->|"reads and writes"| DB
+  BL["Vercel Blob"] -->|"photo bytes"| S
+  S -->|"stored objects"| BL
+  F["Google Fonts"] -->|"font files"| U
+  S -.->|"blocked cross-user read"| X["Another account"]
+  S -.->|"blocked unpublished slug"| Y["Anonymous visitor"]
+  V["Video renderer - phase 2"] -.->|"planned recording"| S
+  classDef core fill:#0B1F3A,stroke:#0B1F3A,color:#FFFFFF
+  classDef blocked fill:#FBE9E7,stroke:#B3261E,color:#8A1C16,stroke-dasharray:5 4
+  classDef later fill:#FFFFFF,stroke:#8A93A3,color:#5B6577,stroke-dasharray:5 4
+  class S core
+  class X,Y blocked
+  class V later
+    </pre></div>
+    <ul class="notes">
+      <li>Card details never enter the service; they go directly to Stripe.</li>
+      <li>Blob bytes are never handed to a visitor as a permanent URL; delivery passes an access check.</li>
+      <li>The video renderer attaches through the reserved video record, so the gallery document is unchanged.</li>
+    </ul>
+  </section>
+
+  <!-- 3 COMPONENTS -->
+  <section>
+    <h2>3 · Components</h2>
+    <p class="claim">Route groups, the shared guard, services and table groups inside the core.</p>
+    <div class="diagram"><pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Carlito, Calibri, sans-serif","primaryColor":"#FFFFFF","primaryBorderColor":"#0B1F3A","primaryTextColor":"#1B2638","lineColor":"#0B1F3A","clusterBkg":"#F3F0E6","clusterBorder":"#C9BF9E","edgeLabelBackground":"#FFFFFF"}}}%%
+flowchart TB
+  subgraph RT["Route groups"]
+    R1["Owner gallery"]
+    R2["Assets"]
+    R3["Billing webhook"]
+    R4["Public read"]
+    R5["Consent and data rights"]
+  end
+  subgraph GD["Guard - fail closed"]
+    G1["Session"]
+    G2["Plan per gallery"]
+    G3["Consent version and purpose"]
+  end
+  SV["Services: validation, publish and slug, upload, plan sync, consent recording"]
+  subgraph TG["Table groups"]
+    D1["galleries and owners"]
+    D2["assets"]
+    D3["subscriptions"]
+    D4["append-only logs"]
+  end
+  R1 --> G1
+  R2 --> G1
+  R3 --> G2
+  R4 --> G3
+  R5 --> G3
+  G1 --> SV
+  G2 --> SV
+  G3 --> SV
+  SV --> D1
+  SV --> D2
+  SV --> D3
+  SV --> D4
+  classDef core fill:#0B1F3A,stroke:#0B1F3A,color:#FFFFFF
+  classDef gold fill:#F6EFD3,stroke:#C9A227,color:#1B2638
+  class G1,G2,G3 core
+  class SV gold
+    </pre></div>
+    <ul class="notes">
+      <li>Every route group passes at least one guard check; none write directly to a table.</li>
+      <li>Append-only logs hold consent, Stripe events and the audit trail; identifiers are pseudonymised on erasure.</li>
+      <li>Services are intentionally few: the editor stays form-based to fit the two-week cut.</li>
+    </ul>
+  </section>
+
+  <!-- 4 SEQUENCE -->
+  <section>
+    <h2>4 · Sequence</h2>
+    <p class="claim">The numbered walk-through that will be demonstrated, from consent to a friend's public view.</p>
+    <div class="diagram"><pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Carlito, Calibri, sans-serif","primaryColor":"#FFFFFF","primaryBorderColor":"#0B1F3A","primaryTextColor":"#1B2638","lineColor":"#0B1F3A","clusterBkg":"#F3F0E6","clusterBorder":"#C9BF9E","edgeLabelBackground":"#FFFFFF","actorBkg":"#0B1F3A","actorTextColor":"#FFFFFF","actorBorder":"#0B1F3A","signalColor":"#0B1F3A","signalTextColor":"#1B2638","noteBkgColor":"#F6EFD3","noteBorderColor":"#C9A227","noteTextColor":"#1B2638"}}}%%
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant App as Web app
+  participant API as API and guard
+  participant Redis as Upstash
+  participant Blob as Vercel Blob
+  participant Pay as Stripe
+  Note over V,Pay: Phase 1 - join and consent
+  V->>App: Open the site
+  App-->>V: Notice, terms, privacy, disclaimer
+  V->>API: Sign up with consents
+  API->>Redis: Record consent
+  API-->>App: HttpOnly session cookie
+  Note over V,Pay: Phase 2 - free gallery
+  App->>API: Provision themed one-room gallery
+  V->>API: Upload five photos
+  API->>Blob: Store bytes under owner path
+  API->>Redis: Record asset references
+  V->>API: Try to publish
+  API-->>V: Blocked - paid plan required
+  Note over V,Pay: Phase 3 - paid gallery
+  V->>API: Create second gallery
+  API->>Pay: Start checkout
+  Pay-->>API: Verified webhook
+  API->>Redis: Activate gallery plan
+  V->>API: Publish with consent
+  API->>Redis: Store document and issue slug
+  Note over V,Pay: Phase 4 - friend
+  V->>App: Share public link
+  App->>API: Read gallery by slug
+  API-->>App: Read-only document
+  Note over V,Pay: Phase 5 - after launch
+  V->>API: Generate walkthrough video
+  API-->>V: Reserved in phase 2
+    </pre></div>
+    <ul class="notes">
+      <li>Phases 1 to 4 are the launch demonstration; phase 5 is the designed seam for video.</li>
+      <li>The sixth free photo and the publish attempt are deliberate failure cases shown in the walk-through.</li>
+      <li>The webhook, not the browser, is the only thing that activates a paid gallery.</li>
+    </ul>
+  </section>
+
+  <!-- 5 NETWORK -->
+  <section>
+    <h2>5 · Network</h2>
+    <p class="claim">One machine today, then the same jobs on AWS and Azure; only the entry point is public.</p>
+    <div class="diagram"><pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Carlito, Calibri, sans-serif","primaryColor":"#FFFFFF","primaryBorderColor":"#0B1F3A","primaryTextColor":"#1B2638","lineColor":"#0B1F3A","clusterBkg":"#F3F0E6","clusterBorder":"#C9BF9E","edgeLabelBackground":"#FFFFFF"}}}%%
+flowchart TB
+  subgraph Today["Today on one machine"]
+    B["Browser"] -->|"HTTPS"| V["Vercel dev and static app"]
+    V -->|"functions"| F["API functions"]
+    F -->|"REST"| U["Upstash Redis cloud"]
+    F -->|"REST"| BL["Vercel Blob cloud"]
+    F -->|"API"| ST["Stripe test mode"]
+  end
+    </pre></div>
+    <div class="diagram" style="margin-top:10px"><pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Carlito, Calibri, sans-serif","primaryColor":"#FFFFFF","primaryBorderColor":"#0B1F3A","primaryTextColor":"#1B2638","lineColor":"#0B1F3A","clusterBkg":"#F3F0E6","clusterBorder":"#C9BF9E","edgeLabelBackground":"#FFFFFF"}}}%%
+flowchart TB
+  subgraph AWS["AWS target"]
+    R53["Route 53"] -->|"DNS"| CF["CloudFront plus AWS WAF"]
+    CF -->|"public TLS entry"| ECS["ECS Fargate in private subnet"]
+    ECS -->|"cache"| EC["ElastiCache Redis private"]
+    ECS -->|"objects"| S3["S3 private bucket"]
+    ECS -->|"payments"| STP["Stripe"]
+    EB["EventBridge plus Lambda"] -->|"scheduled job"| ECS
+    SM["Secrets Manager"] -->|"secrets"| ECS
+    ECS -->|"logs"| CW["CloudWatch"]
+  end
+    </pre></div>
+    <div class="diagram" style="margin-top:10px"><pre class="mermaid">
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Carlito, Calibri, sans-serif","primaryColor":"#FFFFFF","primaryBorderColor":"#0B1F3A","primaryTextColor":"#1B2638","lineColor":"#0B1F3A","clusterBkg":"#F3F0E6","clusterBorder":"#C9BF9E","edgeLabelBackground":"#FFFFFF"}}}%%
+flowchart TB
+  subgraph Azure["Azure target"]
+    DNS["Azure DNS"] -->|"DNS"| FD["Azure Front Door plus WAF"]
+    FD -->|"public TLS entry"| CA["Azure Container Apps private"]
+    CA -->|"cache"| RC["Azure Cache for Redis private"]
+    CA -->|"objects"| BS["Azure Blob Storage"]
+    CA -->|"payments"| STZ["Stripe"]
+    FN["Azure Functions timer trigger"] -->|"scheduled job"| CA
+    KV["Key Vault"] -->|"secrets"| CA
+    CA -->|"logs"| MO["Azure Monitor"]
+  end
+    </pre></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Job</th><th>Today</th><th>AWS target</th><th>Azure target</th></tr></thead>
+      <tbody>
+        <tr><td>DNS</td><td>Vercel default</td><td>Route 53</td><td>Azure DNS</td></tr>
+        <tr><td>Public entry and firewall</td><td>Vercel edge</td><td>CloudFront plus AWS WAF</td><td>Azure Front Door plus WAF</td></tr>
+        <tr><td>Container runtime</td><td>Vercel Functions</td><td>ECS Fargate private</td><td>Azure Container Apps private</td></tr>
+        <tr><td>Database</td><td>Upstash Redis cloud</td><td>ElastiCache Redis private</td><td>Azure Cache for Redis private</td></tr>
+        <tr><td>Scheduled job</td><td>None in v1</td><td>EventBridge plus Lambda</td><td>Azure Functions timer trigger</td></tr>
+        <tr><td>Image store</td><td>Vercel Blob cloud</td><td>S3 private bucket</td><td>Azure Blob Storage</td></tr>
+        <tr><td>Secrets</td><td>Vercel environment variables</td><td>Secrets Manager</td><td>Key Vault</td></tr>
+        <tr><td>Logs</td><td>Vercel logs</td><td>CloudWatch</td><td>Azure Monitor</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes">
+      <li>The cloud pictures are targets only; nothing in them is built or provisioned.</li>
+      <li>Only the entry point is public in either cloud; containers and caches sit in private networks.</li>
+      <li>The scheduled-job row exists for phase-2 video cleanup and is unused at launch.</li>
+    </ul>
+    <p class="warn">Render-check copy: the artifact page intentionally loads no Mermaid library; the throwaway check page does.</p>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Louvre Studio — Gallery Editor Mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;500;700&family=Carlito:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0B1F3A; --gold:#C9A227; --paper:#F7F5EF; --sheet:#FFFFFF;
+    --ink:#1B2638; --muted:#5B6577; --rule:#E3DED0; --wash:#F6EFD3;
+    --pos:#2E7D5B; --neg:#B3261E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e8e4da;padding:22px;font-family:"Carlito",Calibri,"Segoe UI",sans-serif;color:var(--ink)}
+  .frame{max-width:1180px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);box-shadow:0 18px 50px rgba(11,31,58,.16)}
+  header.band{background:var(--navy);color:#fff;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .plate{width:38px;height:38px;background:#fff;border-radius:7px;display:grid;place-items:center;padding:4px}
+  .plate img{width:100%;height:100%;object-fit:contain}
+  .word{font-family:"Caladea",Cambria,Georgia,serif;font-size:20px;letter-spacing:.12em;font-weight:700}
+  .word b{color:var(--gold);font-weight:700}
+  .account{font-size:13px;text-align:right}
+  .account strong{font-weight:700}
+  .account span{color:#b9c4d4;margin-left:8px}
+  .body{display:grid;grid-template-columns:238px 1fr;min-height:660px}
+  aside.rail{background:#f1eee5;border-right:1px solid var(--rule);padding:18px 14px}
+  .rail-label{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700;margin:0 4px 10px}
+  .g-item{display:block;width:100%;text-align:left;background:var(--sheet);border:1px solid var(--rule);border-left:3px solid transparent;padding:11px 12px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+  .g-item:hover{border-color:var(--gold)}
+  .g-item.sel{border-left-color:var(--gold);background:var(--wash)}
+  .g-item .nm{font-family:"Caladea",Cambria,Georgia,serif;font-size:16px;font-weight:700;display:block}
+  .g-item .meta{font-size:11px;color:var(--muted);margin-top:4px;display:block}
+  .tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;padding:2px 6px;background:var(--wash);color:var(--navy);border:1px solid var(--rule);margin-top:7px}
+  .tag.neg{background:#fbe9e7;color:var(--neg);border-color:#ecc7c3}
+  .new-btn{width:100%;padding:10px;background:transparent;border:1px dashed #c9c2b0;color:var(--muted);cursor:pointer;font:inherit;font-size:12px;margin-top:4px}
+  .new-btn:hover{border-color:var(--gold);color:var(--ink)}
+  .billing{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);line-height:1.6}
+  .billing b{display:block;color:var(--ink);font-size:13px}
+  main{padding:24px 26px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .kicker{font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--gold);margin-bottom:6px}
+  .kicker.neg{color:var(--neg)}
+  h1{font-family:"Caladea",Cambria,Georgia,serif;font-size:31px;font-weight:500;line-height:1.1}
+  .sub{color:var(--muted);font-size:13px;margin-top:6px}
+  .actions{display:flex;gap:8px;flex:none}
+  button.act{font:inherit;font-size:12px;padding:9px 13px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer}
+  button.act:hover{border-color:var(--gold)}
+  button.primary{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  button.primary:hover{background:#123057;border-color:#123057}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 0}
+  .stat{background:var(--sheet);border:1px solid var(--rule);padding:13px 14px}
+  .stat .lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat .val{font-family:"Caladea",Cambria,Georgia,serif;font-size:26px;margin-top:3px}
+  .stat .val small{font-size:14px;color:var(--muted)}
+  .stat .st{font-size:10px;margin-top:3px;font-weight:700}
+  .ok{color:var(--pos)} .bad{color:var(--neg)}
+  .notice{margin-top:12px;padding:10px 13px;background:var(--wash);border-left:3px solid var(--gold);font-size:12px;min-height:38px;display:flex;align-items:center}
+  .notice.err{background:#fbe9e7;border-left-color:var(--neg)}
+  .notice.good{background:#e8f3ed;border-left-color:var(--pos)}
+  .two{display:grid;grid-template-columns:1.25fr .9fr;gap:12px;margin-top:14px}
+  .card{background:var(--sheet);border:1px solid var(--rule)}
+  .card-head{padding:12px 15px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+  .card-head{gap:10px}
+  .card-head h2{font-family:"Caladea",Cambria,Georgia,serif;font-size:17px;font-weight:500;flex:1;min-width:0}
+  .card-head span{font-size:11px;color:var(--muted);white-space:nowrap;flex:none}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12px;min-width:430px}
+  th{text-align:left;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--rule)}
+  td{padding:9px 12px;border-bottom:1px solid #f0ece1}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#faf8f2}
+  tbody tr.sel{background:var(--wash)}
+  td.room{font-weight:700}
+  .ghost{margin:12px 15px;background:transparent;border:1px solid var(--rule);padding:8px 11px;font:inherit;font-size:11px;color:var(--muted);cursor:pointer}
+  .ghost:hover{border-color:var(--gold);color:var(--ink)}
+  .detail{padding:14px 15px;font-size:12px}
+  .detail .big{font-family:"Caladea",Cambria,Georgia,serif;font-size:20px;margin-bottom:2px}
+  .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0ece1;gap:10px}
+  .row span:first-child{color:var(--muted)}
+  .swatches{display:flex;gap:6px;margin-top:9px}
+  .sw{width:26px;height:26px;border:1px solid var(--rule);border-radius:2px;cursor:pointer}
+  .sw.on{outline:2px solid var(--navy);outline-offset:2px}
+  .slots{display:flex;gap:5px;margin-top:9px}
+  .slot{width:30px;height:22px;border:1px solid var(--rule);background:#f4f1e8;display:grid;place-items:center;font-size:10px;color:var(--muted)}
+  .slot.full{background:var(--wash);color:var(--ink);border-color:var(--gold)}
+  .publish{margin-top:12px;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .publish .txt{font-size:12px;line-height:1.6}
+  .publish .txt strong{font-family:"Caladea",Cambria,Georgia,serif;font-size:16px;display:block}
+  .consent{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);margin-top:8px;cursor:pointer}
+  .consent input{margin-top:2px;accent-color:var(--navy)}
+  .linkbox{font-size:11px;background:var(--paper);border:1px solid var(--rule);padding:7px 9px;color:var(--navy);white-space:nowrap}
+  @media(max-width:900px){
+    .body{grid-template-columns:1fr} aside.rail{border-right:0;border-bottom:1px solid var(--rule)}
+    .stats{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr}
+    .head{flex-direction:column} .actions{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="band">
+    <div class="brand">
+      <span class="plate"><img src="../assets/synergetics_logo.png" alt="" /></span>
+      <span class="word">LOUVRE <b>STUDIO</b></span>
+    </div>
+    <div class="account"><strong>Camille Dubois</strong><span>3 galleries · $35/mo total</span></div>
+  </header>
+
+  <div class="body">
+    <aside class="rail">
+      <div class="rail-label">YOUR GALLERIES</div>
+      <div id="gallery-list"></div>
+      <button class="new-btn" id="new-btn">＋ New gallery</button>
+      <div class="billing"><b>Billing this account</b><span id="bill-lines"></span></div>
+    </aside>
+
+    <main>
+      <div class="head">
+        <div>
+          <div class="kicker" id="kicker"></div>
+          <h1 id="g-name"></h1>
+          <p class="sub" id="g-desc"></p>
+        </div>
+        <div class="actions">
+          <button class="act" id="preview-btn">Preview walkthrough</button>
+          <button class="act primary" id="publish-btn">Publish gallery</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <div class="notice" id="notice">Select a gallery on the left to see its limits.</div>
+
+      <div class="two">
+        <section class="card">
+          <div class="card-head"><h2>Rooms &amp; floors</h2><span id="room-head"></span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Room</th><th>Floor</th><th>Wall</th><th>Decor</th><th>Photos</th><th>State</th></tr></thead>
+              <tbody id="rooms"></tbody>
+            </table>
+          </div>
+          <button class="ghost" id="add-room">＋ Add room</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2 id="detail-title">Room detail</h2><span>Live preview</span></div>
+          <div class="detail" id="detail"></div>
+        </section>
+      </div>
+
+      <section class="card publish">
+        <div class="txt">
+          <strong>Public link</strong>
+          <div id="publish-copy"></div>
+          <label class="consent"><input type="checkbox" id="share-consent" /><span>I consent to make this gallery and its placed photos publicly viewable through its link.</span></label>
+        </div>
+        <div class="linkbox" id="linkbox">No public link</div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const galleries = [
+  {
+    id:'atelier', name:"Camille's Atelier", plan:'Creator', price:10, status:'active',
+    desc:'A warm salon of my own photographs — the one that is working.',
+    rooms:4, maxRooms:4, floors:1, maxFloors:1, photos:82, maxPhotos:100,
+    published:true, slug:'camilles-atelier-7f3a', wall:'Linen',
+    list:[
+      {n:'01',name:'Entry Hall',floor:1,wall:'Linen',decor:'Cornice + sconces',photos:12,state:'Ready',full:12},
+      {n:'02',name:'The Long Wall',floor:1,wall:'Ochre',decor:'Gold trim',photos:31,state:'Ready',full:20},
+      {n:'03',name:'North Room',floor:1,wall:'Slate',decor:'Picture rail',photos:24,state:'Ready',full:20},
+      {n:'04',name:'Study',floor:1,wall:'Linen',decor:'Cornice',photos:15,state:'Ready',full:20}
+    ]
+  },
+  {
+    id:'sketches', name:'Weekend Sketches', plan:'Free', price:0, status:'active',
+    desc:'One room, five frames — the edge case at the limit.',
+    rooms:1, maxRooms:1, floors:1, maxFloors:1, photos:5, maxPhotos:5,
+    published:false, slug:null, wall:'Linen',
+    list:[{n:'01',name:'Only Room',floor:1,wall:'Linen',decor:'None',photos:5,state:'At limit',full:5}]
+  },
+  {
+    id:'noturne', name:'Studio Noturne', plan:'Studio', price:25, status:'past due',
+    desc:'Two floors and six rooms, currently over the active limits.',
+    rooms:6, maxRooms:4, floors:2, maxFloors:1, photos:140, maxPhotos:100,
+    published:false, slug:null, wall:'Slate',
+    list:[
+      {n:'01',name:'Vestibule',floor:1,wall:'Linen',decor:'Cornice',photos:18,state:'Ready',full:20},
+      {n:'02',name:'Gallery',floor:1,wall:'Ochre',decor:'Gold trim',photos:42,state:'Ready',full:20},
+      {n:'03',name:'Annex',floor:2,wall:'Slate',decor:'Picture rail',photos:33,state:'Over limit',full:20},
+      {n:'04',name:'Print Room',floor:2,wall:'Linen',decor:'None',photos:47,state:'Over limit',full:20}
+    ]
+  }
+];
+
+let current = galleries[0];
+let selectedRoom = 0;
+const $ = id => document.getElementById(id);
+const money = n => n === 0 ? '$0' : '$' + n;
+
+function renderList(){
+  $('gallery-list').innerHTML = galleries.map(g => `
+    <button class="g-item ${g.id===current.id?'sel':''}" data-id="${g.id}">
+      <span class="nm">${g.name}</span>
+      <span class="meta">${g.rooms}/${g.maxRooms} rooms · ${g.photos}/${g.maxPhotos} photos</span>
+      <span class="tag ${g.status==='past due'?'neg':''}">${g.plan.toUpperCase()} · ${g.status.toUpperCase()}</span>
+    </button>`).join('');
+  $('gallery-list').querySelectorAll('.g-item').forEach(b => b.onclick = () => {
+    current = galleries.find(g => g.id === b.dataset.id);
+    selectedRoom = 0;
+    $('share-consent').checked = current.published;
+    render();
+    note(`${current.name} selected. ${current.status==='past due'?'This gallery is past due and over its active limits.':'Plan limits are shown below.'}`, current.status==='past due'?'err':'');
+  });
+  $('bill-lines').textContent = galleries.map(g => `${g.name}: ${money(g.price)}/mo`).join('  ·  ');
+}
+
+function stat(label, used, max){
+  const tone = used > max ? 'bad' : used === max ? '' : 'ok';
+  const text = used > max ? '● Over limit' : used === max ? '■ At plan max' : '✓ Within plan';
+  return `<div class="stat"><div class="lbl">${label}</div><div class="val">${used}<small> / ${max}</small></div>
+    <div class="st ${tone}">${text}</div></div>`;
+}
+
+function render(){
+  const g = current;
+  $('kicker').textContent = `${g.plan.toUpperCase()} PLAN · ${g.status.toUpperCase()}`;
+  $('kicker').className = 'kicker' + (g.status==='past due'?' neg':'');
+  $('g-name').textContent = g.name;
+  $('g-desc').textContent = g.desc;
+  $('stats').innerHTML =
+    stat('Rooms',g.rooms,g.maxRooms) + stat('Floors',g.floors,g.maxFloors) +
+    stat('Photos',g.photos,g.maxPhotos) +
+    `<div class="stat"><div class="lbl">Public link</div><div class="val" style="font-size:20px">${g.published?'On':'Off'}</div>
+      <div class="st ${g.published?'ok':'bad'}">${g.published?'✓ Live':'○ Private'}</div></div>`;
+  $('room-head').textContent = `${g.rooms} of ${g.maxRooms} rooms · ${g.floors} of ${g.maxFloors} floors`;
+  $('rooms').innerHTML = g.list.map((r,i) => `<tr class="${i===selectedRoom?'sel':''}" data-i="${i}">
+      <td class="room">${r.n} · ${r.name}</td><td>Floor ${r.floor}</td><td>${r.wall}</td>
+      <td>${r.decor}</td><td>${r.photos}</td>
+      <td class="${r.state==='Ready'?'ok':'bad'}">${r.state==='Ready'?'✓ Ready':'● '+r.state}</td></tr>`).join('');
+  $('rooms').querySelectorAll('tr').forEach(tr => tr.onclick = () => { selectedRoom = +tr.dataset.i; renderDetail(); renderRoomsSelection(); });
+  renderDetail();
+  $('publish-copy').innerHTML = g.published
+    ? `Published. Visitors can walk this gallery read-only through its link.`
+    : g.status==='past due'
+      ? `Links disabled while the subscription is past due.`
+      : g.plan==='Free'
+        ? `Private. Publishing requires a paid plan for this gallery.`
+        : `Private. Publishing makes a read-only link available.`;
+  $('linkbox').textContent = g.published ? `louvre.app/g/${g.slug}` : 'No public link';
+  $('publish-btn').textContent = g.published ? 'Unpublish gallery' : 'Publish gallery';
+}
+
+function renderRoomsSelection(){
+  $('rooms').querySelectorAll('tr').forEach((tr,i) => tr.className = i===selectedRoom?'sel':'');
+}
+
+function renderDetail(){
+  const g = current, r = g.list[selectedRoom];
+  $('detail-title').textContent = `Room ${r.n} · ${r.name}`;
+  const swatches = ['Linen','Ochre','Slate'].map(c =>
+    `<span class="sw ${r.wall===c?'on':''}" title="${c}" style="background:${c==='Linen'?'#e6ddc8':c==='Ochre'?'#c3963f':'#5b6577'}"></span>`).join('');
+  const slots = Array.from({length:5},(_,i)=>`<span class="slot ${i<Math.min(r.full,5)?'full':''}">${i<Math.min(r.full,5)?'▣':'·'}</span>`).join('');
+  $('detail').innerHTML = `
+    <div class="big">${r.name}</div>
+    <div class="row"><span>Floor</span><strong>Floor ${r.floor}</strong></div>
+    <div class="row"><span>Wall colour</span><strong>${r.wall}</strong></div>
+    <div class="row"><span>Wall decor</span><strong>${r.decor}</strong></div>
+    <div class="row"><span>Photos placed</span><strong>${r.photos}</strong></div>
+    <div style="margin-top:10px;color:var(--muted)">Wall palette</div><div class="swatches">${swatches}</div>
+    <div style="margin-top:10px;color:var(--muted)">Photo slots on feature wall</div><div class="slots">${slots}</div>`;
+}
+
+function note(text, kind=''){
+  const el = $('notice');
+  el.textContent = text;
+  el.className = 'notice ' + kind;
+}
+
+renderList();
+render();
+$('share-consent').checked = current.published;
+note(`${current.name} is published and within its Creator limits. Rooms and floors are at the plan maximum.`);
+
+$('publish-btn').onclick = () => {
+  const g = current;
+  if (g.published) { g.published = false; g.slug = null; render(); note(`${g.name} unpublished. The old link is revoked.`,'err'); return; }
+  if (g.status === 'past due') { note('Cannot publish: the subscription for this gallery is past due.', 'err'); return; }
+  if (g.plan === 'Free') { note('Cannot publish: this gallery is on the Free plan. Choose a paid plan for it first.', 'err'); return; }
+  if (!$('share-consent').checked) { note('Public sharing consent is required before publishing.', 'err'); return; }
+  g.published = true; g.slug = g.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '-7f3a';
+  render(); note(`${g.name} is live at louvre.app/g/${g.slug}`, 'good');
+};
+
+$('add-room').onclick = () => {
+  const g = current;
+  if (g.rooms >= g.maxRooms) note(`Room limit reached: ${g.plan} allows ${g.maxRooms}. Upgrade this gallery to Studio for 8 rooms.`,'err');
+  else note(`Add room would open the layout picker. ${g.rooms} of ${g.maxRooms} used.`);
+};
+$('new-btn').onclick = () => note('A new gallery requires its own plan. Checkout would open here.');
+$('preview-btn').onclick = () => note(`Preview would render ${current.name} in the 3D viewer with its current document.`);
+</script>
+</body>
+</html>
