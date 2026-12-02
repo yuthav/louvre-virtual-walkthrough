@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07070a" />
+  <meta name="description" content="AI Profit Boardroom — an interactive platform to master AI through quizzes, coding challenges, tool games and prompt engineering." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>AI Profit Boardroom — Master AI. Multiply Profit.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A<span>P</span></div>
+        <div class="brand-text">
+          <strong>AI PROFIT</strong>
+          <span>BOARDROOM</span>
+        </div>
+      </div>
+
+      <div class="sidebar-label">LEARNING ARENA</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◈</span> Dashboard</button>
+        <button class="nav-item" data-view="quiz"><span class="nav-icon">◉</span> Knowledge Quiz <span class="nav-count">30</span></button>
+        <button class="nav-item" data-view="code"><span class="nav-icon">⌘</span> Coding Challenges</button>
+        <button class="nav-item" data-view="tools"><span class="nav-icon">✦</span> Tool Identifier</button>
+        <button class="nav-item" data-view="prompts"><span class="nav-icon">✎</span> Prompt Lab</button>
+      </nav>
+
+      <div class="sidebar-label">PROGRESS</div>
+      <nav class="nav" aria-label="Progress navigation">
+        <button class="nav-item" data-view="tracks"><span class="nav-icon">▤</span> Daily Tracks</button>
+        <button class="nav-item" data-view="badges"><span class="nav-icon">✧</span> Achievements</button>
+        <button class="nav-item" data-view="leaderboard"><span class="nav-icon">♛</span> Leaderboard</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="level-card">
+          <div class="level-top"><span>CURRENT LEVEL</span><strong id="side-level">1</strong></div>
+          <div class="xp-bar"><div class="xp-fill" id="side-xp-fill"></div></div>
+          <small id="side-xp-text">0 / 100 XP to Level 2</small>
+        </div>
+        <button class="profile-chip" id="profile-btn" title="Click to change your name">
+          <span class="avatar" id="side-avatar">M</span>
+          <span class="profile-info"><strong id="side-name">Member</strong><small>Boardroom Member</small></span>
+          <span class="edit-dot">✎</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu">☰</button>
+        <div class="topbar-titles">
+          <span class="eyebrow" id="page-eyebrow">WELCOME BACK</span>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="stat-pill"><span class="pill-icon">⚡</span><strong id="top-points">0</strong><small>PTS</small></div>
+          <div class="stat-pill streak-pill"><span class="pill-icon">🔥</span><strong id="top-streak">0</strong><small>DAY</small></div>
+          <button class="top-avatar" id="top-avatar" title="Change display name">M</button>
+        </div>
+      </header>
+
+      <div class="content" id="content">
+        <!-- ============ DASHBOARD ============ -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="hero-kicker">◆ THE INTELLIGENCE LOUNGE</span>
+              <h2>Master AI.<br /><em>Multiply Profit.</em></h2>
+              <p>Your private boardroom for learning artificial intelligence — quiz your knowledge, ship real code, master the tools, and craft prompts that deliver results.</p>
+              <div class="hero-actions">
+                <button class="btn btn-gold" data-goto="quiz">Enter the Quiz Arena <span>→</span></button>
+                <button class="btn btn-outline" data-goto="tracks">View Daily Tracks</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
+              <div class="core"><span>AI</span></div>
+              <div class="node n1">GPT</div><div class="node n2">RAG</div><div class="node n3">LLM</div><div class="node n4">API</div>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="dashboard-stats"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-head"><h3>Your Progress</h3><span class="card-sub">Knowledge across arenas</span></div>
+              <div class="progress-overview" id="progress-overview"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Today's Track</h3><button class="text-link" data-goto="tracks">Open all tracks →</button></div>
+              <div id="dashboard-track"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid lower">
+            <div class="card">
+              <div class="card-head"><h3>Quick Start</h3><span class="card-sub">Choose your arena</span></div>
+              <div class="quick-grid">
+                <button class="quick-card" data-goto="quiz"><span class="quick-icon">◉</span><strong>Knowledge Quiz</strong><small>30 questions · 3 levels</small></button>
+                <button class="quick-card" data-goto="code"><span class="quick-icon">⌘</span><strong>Code Challenges</strong><small>6 hands-on missions</small></button>
+                <button class="quick-card" data-goto="tools"><span class="quick-icon">✦</span><strong>Tool Identifier</strong><small>Meet 12 AI tools</small></button>
+                <button class="quick-card" data-goto="prompts"><span class="quick-icon">✎</span><strong>Prompt Lab</strong><small>5 real-world briefs</small></button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Recent Activity</h3><span class="card-sub">Your latest wins</span></div>
+              <div class="activity-list" id="activity-list"></div>
+            </div>
+          </div>
+
+          <div class="card brief-card">
+            <div class="card-head"><h3>The 60-Second AI Brief</h3><button class="text-link" id="brief-read-btn">Mark as read ✓</button></div>
+            <div class="brief-grid" id="brief-grid"></div>
+          </div>
+        </section>
+
+        <!-- ============ QUIZ ============ -->
+        <section class="view" id="view-quiz">
+          <div class="section-intro">
+            <span class="hero-kicker">◆ ARENA 01</span>
+            <h2>Knowledge Quiz</h2>
+            <p>30 curated questions across three difficulty tiers. Every answer comes with a clear explanation — learn as you go.</p>
+          </div>
+
+          <div id="quiz-setup" class="quiz-setup">
+            <div class="difficulty-grid" id="difficulty-grid"></div>
+            <div class="setup-footer card">
+              <div><strong id="quiz-setup-detail">Select a difficulty to begin</strong><small>Each run contains 10 questions · +10 pts per correct answer · +30 perfect bonus</small></div>
+              <button class="btn btn-gold" id="start-quiz-btn" disabled>Start Quiz →</button>
+            </div>
+          </div>
+
+          <div id="quiz-play" class="quiz-play hidden">
+            <div class="quiz-head">
+              <span class="badge-pill" id="quiz-level-label">Beginner</span>
+              <span id="quiz-counter">Question 1 / 10</span>
+              <span class="quiz-score">⚡ <strong id="quiz-live-score">0</strong></span>
+            </div>
+            <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+            <div class="card quiz-card">
+              <span class="question-category" id="question-category">CATEGORY</span>
+              <h3 id="question-text"></h3>
+              <div class="options" id="quiz-options"></div>
+              <div class="feedback hidden" id="quiz-feedback"></div>
+              <div class="quiz-card-foot">
+                <button class="btn btn-outline btn-sm" id="quiz-quit">Exit Quiz</button>
+                <button class="btn btn-gold btn-sm hidden" id="quiz-next">Next Question →</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="quiz-results" class="quiz-results hidden"></div>
+        </section>
+
+        <!-- ============ CODE ============ -->
+        <section class="view" id="view-code">
+          <div class="section-intro">
+            <span class="hero-kicker">◆ ARENA 02</span>
+            <h2>Coding Challenges</h2>
+            <p>Write real JavaScript, run it against test cases, and learn from instant feedback. First-time solves earn full XP.</p>
+          </div>
+          <div class="challenge-grid" id="challenge-grid"></div>
+          <div class="card challenge-workspace hidden" id="challenge-workspace"></div>
+        </section>
+
+        <!-- ============ TOOLS ============ -->
+        <section class="view" id="view-tools">
+          <div class="section-intro">
+            <span class="hero-kicker">◆ ARENA 03</span>
+            <h2>AI Tool Identifier</h2>
+            <p>Can you name the tool from its description? Five quick rounds, instant facts, serious points.</p>
+          </div>
+          <div class="tools-tabs">
+            <button class="tab-btn active" data-tools-tab="game">Play the Game</button>
+            <button class="tab-btn" data-tools-tab="library">Tool Library (12)</button>
+          </div>
+          <div id="tools-game-panel">
+            <div class="card game-card" id="game-card"></div>
+          </div>
+          <div id="tools-library-panel" class="hidden"><div class="tool-library" id="tool-library"></div></div>
+        </section>
+
+        <!-- ============ PROMPTS ============ -->
+        <section class="view" id="view-prompts">
+          <div class="section-intro">
+            <span class="hero-kicker">◆ ARENA 04</span>
+            <h2>Prompt Lab</h2>
+            <p>Real briefs. Your prompt. Our evaluation breaks down what worked and what didn't — with a model answer to study.</p>
+          </div>
+          <div class="prompt-grid" id="prompt-grid"></div>
+          <div class="card prompt-workspace hidden" id="prompt-workspace"></div>
+        </section>
+
+        <!-- ============ TRACKS ============ -->
+        <section class="view" id="view-tracks">
+          <div class="section-intro">
+            <span class="hero-kicker">◆ YOUR CURRICULUM</span>
+            <h2>Daily Learning Tracks</h2>
+            <p>Seven days of guided training. Tasks auto-complete as you prove your skills across the boardroom — or check them off yourself.</p>
+          </div>
+          <div class="track-summary card" id="track-summary"></div>
+          <div class="track-grid" id="track-grid"></div>
+        </section>
+
+        <!-- ============ BADGES ============ -->
+        <section class="view" id="view-badges">
+          <div class="section-intro">
+            <span class="hero-kicker">◆ HALL OF ACHIEVEMENT</span>
+            <h2>Achievements</h2>
+            <p>Ten badges mark your journey from first steps to boardroom elite. Keep stacking wins.</p>
+          </div>
+          <div class="badge-summary card" id="badge-summary"></div>
+          <div class="badge-grid" id="badge-grid"></div>
+        </section>
+
+        <!-- ============ LEADERBOARD ============ -->
+        <section class="view" id="view-leaderboard">
+          <div class="section-intro">
+            <span class="hero-kicker">◆ THE BOARDROOM RANKINGS</span>
+            <h2>Leaderboard</h2>
+            <p>Where you stand among the boardroom's sample elite. Climb by completing quizzes, challenges and tracks.</p>
+          </div>
+          <div class="podium" id="podium"></div>
+          <div class="card leaderboard-card"><div class="card-head"><h3>Full Rankings</h3><span class="card-sub">Live points</span></div><div id="leaderboard-list"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

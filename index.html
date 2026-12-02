@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0b10" />
+  <meta name="description" content="An immersive 3D walkthrough of the Musée du Louvre. Create a free account to explore the galleries." />
+  <title>Le Louvre — Virtual Walkthrough</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ===================== AUTH GATE ===================== -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-art" aria-hidden="true">
+      <div class="auth-art-grain"></div>
+      <div class="auth-art-inner">
+        <div class="auth-monogram">L<span>V</span>R</div>
+        <svg class="pyramid-art" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="glass" x1="210" y1="40" x2="210" y2="250" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e9d9ab" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#6d5631" stop-opacity=".25"/>
+            </linearGradient>
+            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#d9b96f" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#d9b96f" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M210 42 L392 248 H28 Z" fill="url(#glass)" stroke="#d9b96f" stroke-width="1.4"/>
+          <path d="M210 42 L210 248 M210 42 L119 248 M210 42 L301 248 M28 248 H392 M28 248 L119 42 M392 248 L301 42" stroke="#d9b96f" stroke-opacity=".45" stroke-width=".9"/>
+          <path d="M210 42 L28 248 L392 248 Z" fill="none" stroke="#f3e2b4" stroke-width="1.6"/>
+          <path d="M210 42 L210 248" stroke="#f3e2b4" stroke-opacity=".8"/>
+          <rect x="0" y="248" width="420" height="2" fill="url(#fade)"/>
+          <path d="M92 262 H328 M120 270 H300" stroke="#d9b96f" stroke-opacity=".35"/>
+          <circle cx="210" cy="42" r="3" fill="#f6e7bd"/>
+        </svg>
+        <div class="auth-art-copy">
+          <span class="kicker">MUSÉE DU LOUVRE · PARIS</span>
+          <h2>Step inside<br /><em>a masterpiece.</em></h2>
+          <p>Wander the grand galleries of the world's most visited museum — from the Mona Lisa to the Venus de Milo — from wherever you are.</p>
+        </div>
+        <div class="auth-art-stats">
+          <div><strong>5</strong><span>Galleries</span></div>
+          <div><strong>15</strong><span>Masterpieces</span></div>
+          <div><strong>∞</strong><span>Wonder</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="auth-brand">
+          <div class="auth-brand-mark">L<span>V</span>R</div>
+          <div class="auth-brand-text"><strong>LOUVRE</strong><span>VIRTUAL WALKTHROUGH</span></div>
+        </div>
+
+        <div class="auth-heading">
+          <span class="kicker" id="auth-kicker">YOUR PRIVATE VISIT</span>
+          <h1 id="auth-title">Welcome to the Louvre</h1>
+          <p id="auth-subtitle">Create your free account to unlock the galleries.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="tab-signup" role="tab" aria-selected="true">Create account</button>
+          <button class="auth-tab" id="tab-signin" role="tab" aria-selected="false">Sign in</button>
+        </div>
+
+        <form id="signup-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="su-name">Full name</label>
+            <div class="input-wrap"><span class="input-icon">◈</span><input id="su-name" type="text" autocomplete="name" placeholder="Camille Dubois" /></div>
+            <small class="field-error" data-error="su-name"></small>
+          </div>
+          <div class="field">
+            <label for="su-email">Email address</label>
+            <div class="input-wrap"><span class="input-icon">✉</span><input id="su-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+            <small class="field-error" data-error="su-email"></small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="su-password">Password</label>
+              <div class="input-wrap"><span class="input-icon">✦</span><input id="su-password" type="password" autocomplete="new-password" placeholder="8+ characters" /><button type="button" class="pw-toggle" data-toggle="su-password" aria-label="Show password">◎</button></div>
+              <div class="strength"><div class="strength-bar"><i></i><i></i><i></i><i></i></div><span id="strength-label">Password strength</span></div>
+              <small class="field-error" data-error="su-password"></small>
+            </div>
+            <div class="field">
+              <label for="su-confirm">Confirm password</label>
+              <div class="input-wrap"><span class="input-icon">✦</span><input id="su-confirm" type="password" autocomplete="new-password" placeholder="Repeat password" /><button type="button" class="pw-toggle" data-toggle="su-confirm" aria-label="Show password">◎</button></div>
+              <small class="field-error" data-error="su-confirm"></small>
+            </div>
+          </div>
+          <label class="check-row"><input type="checkbox" id="su-terms" /><span>I agree to the <button type="button" class="inline-link" data-modal="terms">terms of visit</button> and <button type="button" class="inline-link" data-modal="privacy">privacy policy</button>.</span></label>
+          <small class="field-error" data-error="su-terms"></small>
+          <button class="btn-gold" type="submit">Create account &amp; enter <span>→</span></button>
+        </form>
+
+        <form id="signin-form" class="auth-form hidden" novalidate>
+          <div class="field">
+            <label for="si-email">Email address</label>
+            <div class="input-wrap"><span class="input-icon">✉</span><input id="si-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+            <small class="field-error" data-error="si-email"></small>
+          </div>
+          <div class="field">
+            <label for="si-password">Password</label>
+            <div class="input-wrap"><span class="input-icon">✦</span><input id="si-password" type="password" autocomplete="current-password" placeholder="Your password" /><button type="button" class="pw-toggle" data-toggle="si-password" aria-label="Show password">◎</button></div>
+            <small class="field-error" data-error="si-password"></small>
+          </div>
+          <p class="session-note">You'll stay signed in on this device for 30 days.</p>
+          <button class="btn-gold" type="submit">Enter the museum <span>→</span></button>
+        </form>
+
+        <p class="auth-footnote">Accounts are protected on the server and your discoveries follow you across devices. This is an independent, stylised demonstration — not affiliated with the Musée du Louvre.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <div class="app hidden" id="app">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="mini-mark">L<span>V</span>R</div>
+        <div class="topbar-title"><strong>LE LOUVRE</strong><span>Virtual Walkthrough</span></div>
+      </div>
+      <div class="topbar-center" id="zone-breadcrumb"><span class="crumb-dot"></span><span id="zone-name">Entrance Courtyard</span></div>
+      <div class="topbar-actions">
+        <div class="discovery-pill" title="Masterpieces discovered"><span>✧</span><strong id="discovery-count">0</strong><small>/ 15</small></div>
+        <button class="icon-btn" id="guide-btn" title="Gallery guide (G)">☰</button>
+        <button class="icon-btn" id="help-btn" title="Controls (H)">?</button>
+        <button class="user-chip" id="user-chip" title="Sign out"><span class="user-avatar" id="user-avatar">C</span><span class="user-name" id="user-name">Camille</span><span class="user-caret">⌄</span></button>
+      </div>
+    </header>
+
+    <div class="viewport" id="viewport">
+      <canvas id="scene-canvas"></canvas>
+
+      <div class="crosshair" id="crosshair"><span></span></div>
+
+      <div class="hud-top-left">
+        <div class="panel-glass controls-mini">
+          <span class="panel-label">CONTROLS</span>
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+          <div><kbd>Mouse</kbd><span>Look around</span></div>
+          <div><kbd>Q</kbd><kbd>E</kbd><span>Turn</span></div>
+          <div><kbd>Shift</kbd><span>Walk faster</span></div>
+          <div><kbd>1</kbd>–<kbd>5</kbd><span>Visit a gallery</span></div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="panel-glass minimap-panel">
+          <div class="minimap-head"><span class="panel-label">YOU ARE HERE</span><button id="map-btn" title="Expand map">⤢</button></div>
+          <canvas id="minimap" width="260" height="260"></canvas>
+          <div class="minimap-legend"><span><i class="legend-you"></i>You</span><span><i class="legend-art"></i>Artwork</span><span><i class="legend-room"></i>Gallery</span></div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-right">
+        <div class="panel-glass hint-panel" id="hint-panel">
+          <span class="hint-icon">⌖</span>
+          <div><strong>Look at an artwork</strong><small>Step closer to reveal its story</small></div>
+        </div>
+      </div>
+
+      <div class="gallery-toast" id="gallery-toast"><span class="gt-kicker">NOW ENTERING</span><strong id="gt-name">Grande Galerie</strong></div>
+
+      <div class="art-card" id="art-card">
+        <div class="art-card-top"><span class="art-tag" id="art-tag">PAINTING</span><button id="art-close" title="Close">×</button></div>
+        <h3 id="art-title">Mona Lisa</h3>
+        <p class="art-meta" id="art-meta">Leonardo da Vinci · c. 1503–1519</p>
+        <div class="art-rule"></div>
+        <p class="art-desc" id="art-desc"></p>
+        <div class="art-fact"><span>DID YOU KNOW?</span><p id="art-fact"></p></div>
+        <div class="art-card-foot"><span id="art-location">Grande Galerie · Denon</span><span class="found-badge" id="art-found">✧ Discovered</span></div>
+      </div>
+
+      <div class="loading-screen" id="loading-screen">
+        <div class="loading-mark">L<span>V</span>R</div>
+        <div class="loading-title">Preparing your visit</div>
+        <div class="loading-track"><i id="loading-fill"></i></div>
+        <div class="loading-sub" id="loading-sub">Opening the glass pyramid…</div>
+      </div>
+
+      <div class="start-overlay" id="start-overlay">
+        <div class="start-card">
+          <span class="kicker">YOUR VISIT BEGINS HERE</span>
+          <h2>Welcome, <em id="start-name">Camille</em>.</h2>
+          <p>Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk and your <strong>mouse</strong> to look. Prefer keyboard only? Use <kbd>Q</kbd> and <kbd>E</kbd> to turn. Press <kbd>1</kbd>–<kbd>5</kbd> to jump between galleries.</p>
+          <button class="btn-gold" id="start-btn">Begin the walkthrough <span>→</span></button>
+          <small>Click anywhere in the museum to capture your mouse · Press <kbd>Esc</kbd> to release it</small>
+        </div>
+      </div>
+
+      <div class="side-panel" id="guide-panel">
+        <div class="side-panel-head"><div><span class="kicker">YOUR ITINERARY</span><h3>Gallery Guide</h3></div><button id="guide-close">×</button></div>
+        <div class="guide-progress"><div class="guide-progress-head"><span>Exploration</span><strong id="guide-progress-text">0 / 15</strong></div><div class="guide-progress-track"><i id="guide-progress-fill"></i></div></div>
+        <div id="guide-list"></div>
+        <p class="side-panel-foot">Tip: walk up to a work of art and look at it to add it to your collection.</p>
+      </div>
+
+      <div class="help-panel" id="help-panel">
+        <div class="side-panel-head"><div><span class="kicker">VISITOR INFORMATION</span><h3>Controls</h3></div><button id="help-close">×</button></div>
+        <div class="help-row"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>↓</kbd></span><span>Walk forward / strafe</span></div>
+        <div class="help-row"><span><kbd>Q</kbd><kbd>E</kbd> / <kbd>←</kbd><kbd>→</kbd></span><span>Turn left / right</span></div>
+        <div class="help-row"><span><kbd>Mouse</kbd></span><span>Look around (click to capture)</span></div>
+        <div class="help-row"><span><kbd>Shift</kbd></span><span>Walk faster</span></div>
+        <div class="help-row"><span><kbd>1</kbd> – <kbd>5</kbd></span><span>Teleport to a gallery</span></div>
+        <div class="help-row"><span><kbd>M</kbd></span><span>Show / hide the map</span></div>
+        <div class="help-row"><span><kbd>H</kbd></span><span>Show / hide this panel</span></div>
+        <div class="help-row"><span><kbd>G</kbd></span><span>Open the gallery guide</span></div>
+        <div class="help-row"><span><kbd>Esc</kbd></span><span>Release the mouse / close panels</span></div>
+      </div>
+
+      <button class="recenter-btn" id="recenter-btn" title="Recenter view">⌖ Re-center view</button>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL + TOASTS ===================== -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="modal-title">Terms of visit</h3><button id="modal-close">×</button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <button class="btn-gold btn-sm" id="modal-ok">Got it</button>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/museum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
