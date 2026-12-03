@@ -1,5 +1,7 @@
 # Louvre Studio — engineering handoff
 
+**SUPERSEDED:** the application described here has been built in `louvre-virtual-walkthrough`; use the repository and `docs/2026-12-03-deployment-status.md` instead. The archived zip is kept only as a record of the design stage.
+
 This folder contains the design, plan, diagrams, editor mock and legal drafts for adding personalized galleries to the Le Louvre walkthrough. **No application code exists in this folder** — it is a specification package for the team to build from. The plan has not been run.
 
 ## Contents

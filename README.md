@@ -35,7 +35,7 @@ Environment variables (Vercel Project Settings → Environment Variables, all en
 npm test
 ```
 
-`tests/run.js` starts local mocks for Redis, Blob and Stripe and exercises 15 contract cases: consent-gated signup, one-free-gallery rule, photo and room limits, webhook signature and replay, publish rules, public-field stripping, stale writes, consent withdrawal and data export.
+`tests/run.js` runs 17 named contract test files against local mocks for Redis, Blob and Stripe: config, contract, helper stubs, db, entitlements, signup consent, consent records, galleries, public access, billing, assets, data rights, editor UI, renderer, public UI, legal pages and production headers. `tests/walkthrough.md` is the manual 22-step launch script. A live deployment still requires the inputs listed in `docs/2026-12-03-deployment-status.md`.
 
 ## Deploy to Vercel
 

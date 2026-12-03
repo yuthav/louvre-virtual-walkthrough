@@ -2,6 +2,8 @@
 
 Synergetics · Revision 1 · 2026-12-02
 
+**Build status (2026-12-03):** Tasks A1–E1 are implemented in this repository; E2 is scripted in `tests/walkthrough.md`; E3 is blocked on Vercel credentials and production values. See `docs/2026-12-03-deployment-status.md`.
+
 **Goal:** ship a per-gallery, tiered personalization layer on the existing Louvre walkthrough, with server-side entitlements, recorded consent and Stripe billing, by 2026-12-17.
 
 **Architecture:** a gallery document is the single contract between the editor, the guard, the renderer and the public read-only route. All writes pass a fail-closed guard that reads billing state per gallery and consent state per user. Stripe reaches the guard through a signature-verified webhook that maps one subscription item to one gallery.
