@@ -152,7 +152,39 @@ const LOUVRE_ARTWORKS = [
   }
 ];
 
+/* ---------------- Studio plans and editor data ---------------- */
+const LOUVRE_PLANS = {
+  free: { id: 'free', price: 0, rooms: 1, floors: 1, photos: 5, storageBytes: 209715200, uploadsPerHour: 30 },
+  creator: { id: 'creator', price: 10, rooms: 4, floors: 1, photos: 100, storageBytes: 2147483648, uploadsPerHour: 30 },
+  studio: { id: 'studio', price: 25, rooms: 8, floors: 2, photos: 300, storageBytes: 10737418240, uploadsPerHour: 30 }
+};
+
+const LOUVRE_CONSENT_VERSIONS = {
+  terms: '2026-12-02', privacy: '2026-12-02', processing: '2026-12-02',
+  marketing: '2026-12-02', sharing: '2026-12-02'
+};
+
+const LOUVRE_PALETTES = [
+  { id: 'Linen', name: 'Linen', color: '#e6ddc8' },
+  { id: 'Ochre', name: 'Ochre', color: '#c3963f' },
+  { id: 'Slate', name: 'Slate', color: '#5b6577' },
+  { id: 'Burgundy', name: 'Burgundy', color: '#6b2233' },
+  { id: 'Sage', name: 'Sage', color: '#7d8f78' }
+];
+
+const LOUVRE_DECOR_PRESETS = ['None', 'Cornice', 'Picture rail', 'Gold trim', 'Sconces'];
+
+const LOUVRE_SLOT_COORDS = [
+  { x: -1.9, y: 2.5 }, { x: -0.95, y: 2.5 }, { x: 0, y: 2.5 },
+  { x: 0.95, y: 2.5 }, { x: 1.9, y: 2.5 }
+];
+
 if (typeof window !== 'undefined') {
   window.LOUVRE_ZONES = LOUVRE_ZONES;
   window.LOUVRE_ARTWORKS = LOUVRE_ARTWORKS;
+  window.LOUVRE_PLANS = LOUVRE_PLANS;
+  window.LOUVRE_CONSENT_VERSIONS = LOUVRE_CONSENT_VERSIONS;
+  window.LOUVRE_PALETTES = LOUVRE_PALETTES;
+  window.LOUVRE_DECOR_PRESETS = LOUVRE_DECOR_PRESETS;
+  window.LOUVRE_SLOT_COORDS = LOUVRE_SLOT_COORDS;
 }

@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0c0b10" />
   <meta name="description" content="An immersive 3D walkthrough of the Musée du Louvre. Create a free account to explore the galleries." />
   <title>Le Louvre — Virtual Walkthrough</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
   <!-- ===================== AUTH GATE ===================== -->
@@ -93,8 +93,17 @@
               <small class="field-error" data-error="su-confirm"></small>
             </div>
           </div>
-          <label class="check-row"><input type="checkbox" id="su-terms" /><span>I agree to the <button type="button" class="inline-link" data-modal="terms">terms of visit</button> and <button type="button" class="inline-link" data-modal="privacy">privacy policy</button>.</span></label>
-          <small class="field-error" data-error="su-terms"></small>
+          <div class="consent-block">
+            <span class="panel-label">BEFORE WE BEGIN</span>
+            <p class="notice-copy">We process your name, email, gallery content and photos. Data is currently stored in the United States and India. Read the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>, <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/disclaimer.html" target="_blank" rel="noopener">Disclaimer</a>.</p>
+            <label class="check-row"><input type="checkbox" id="su-age" /><span>I confirm I am 18 years of age or older.</span></label>
+            <label class="check-row"><input type="checkbox" id="su-terms" /><span>I accept the Terms of Use.</span></label>
+            <label class="check-row"><input type="checkbox" id="su-c-privacy" /><span>I have read the Privacy Policy and consent to the processing described in it.</span></label>
+            <label class="check-row"><input type="checkbox" id="su-c-processing" /><span>I consent to storage of my gallery content and photos to provide the service.</span></label>
+            <label class="check-row"><input type="checkbox" id="su-c-marketing" /><span>Optional: email me occasional product news.</span></label>
+            <label class="check-row"><input type="checkbox" id="su-c-sharing" /><span>Optional: allow public sharing when I publish a gallery.</span></label>
+            <small class="field-error" data-error="su-consents"></small>
+          </div>
           <button class="btn-gold" type="submit">Create account &amp; enter <span>→</span></button>
         </form>
 
@@ -127,6 +136,7 @@
       </div>
       <div class="topbar-center" id="zone-breadcrumb"><span class="crumb-dot"></span><span id="zone-name">Entrance Courtyard</span></div>
       <div class="topbar-actions">
+        <button class="icon-btn studio-btn" id="studio-btn" title="My gallery studio">✦</button>
         <div class="discovery-pill" title="Masterpieces discovered"><span>✧</span><strong id="discovery-count">0</strong><small>/ 15</small></div>
         <button class="icon-btn" id="guide-btn" title="Gallery guide (G)">☰</button>
         <button class="icon-btn" id="help-btn" title="Controls (H)">?</button>
@@ -216,6 +226,79 @@
 
       <button class="recenter-btn" id="recenter-btn" title="Recenter view">⌖ Re-center view</button>
     </div>
+
+    <!-- ===================== GALLERY STUDIO ===================== -->
+    <div class="studio-view hidden" id="studio-view">
+      <aside class="studio-rail">
+        <span class="panel-label">YOUR GALLERIES</span>
+        <div id="studio-gallery-list"></div>
+        <div class="studio-new">
+          <button id="studio-new-free">＋ Free gallery</button>
+          <button id="studio-new-creator">＋ Creator · $10/mo</button>
+          <button id="studio-new-studio">＋ Studio · $25/mo</button>
+        </div>
+        <div class="studio-foot">
+          <button id="studio-export">Export my data</button>
+          <button id="studio-erase">Erase my data</button>
+          <button id="studio-consent">Consent settings</button>
+        </div>
+      </aside>
+      <main class="studio-main">
+        <div class="studio-head">
+          <div>
+            <span class="panel-label" id="studio-kicker"></span>
+            <h1 id="studio-name"></h1>
+            <p id="studio-desc"></p>
+          </div>
+          <div class="studio-actions">
+            <button id="studio-open">Open in 3D</button>
+            <button id="studio-billing">Manage billing</button>
+            <button id="studio-back">Back to museum</button>
+          </div>
+        </div>
+        <div class="studio-stats" id="studio-stats"></div>
+        <div class="studio-notice" id="studio-notice">Choose a gallery to begin.</div>
+        <div class="studio-panels">
+          <section class="studio-card">
+            <div class="card-head"><h3>Rooms &amp; floors</h3><span id="studio-room-head"></span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Room</th><th>Floor</th><th>Wall</th><th>Decor</th><th>Photos</th><th>State</th></tr></thead>
+              <tbody id="studio-rooms"></tbody>
+            </table></div>
+            <div class="studio-room-actions">
+              <button id="studio-add-room">＋ Add room</button>
+              <button id="studio-add-floor">＋ Add floor</button>
+            </div>
+          </section>
+          <section class="studio-card">
+            <div class="card-head"><h3 id="studio-detail-title">Room detail</h3><span>Live preview</span></div>
+            <div id="studio-detail"></div>
+            <div class="upload-row">
+              <input type="file" id="studio-file" accept="image/jpeg,image/png,image/webp" />
+              <button id="studio-upload">Add photo</button>
+            </div>
+          </section>
+        </div>
+        <section class="studio-card studio-publish">
+          <div>
+            <h3>Public link</h3>
+            <p id="studio-publish-copy"></p>
+            <label class="check-row"><input type="checkbox" id="studio-share-consent" /><span>I consent to make this gallery and its placed photos publicly viewable.</span></label>
+          </div>
+          <div class="studio-publish-actions">
+            <code id="studio-link">No public link</code>
+            <button id="studio-publish-btn">Publish gallery</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================== PUBLIC GALLERY ===================== -->
+    <div class="public-view hidden" id="public-view">
+      <canvas id="public-canvas"></canvas>
+      <div class="public-bar"><strong id="public-name"></strong><span>read-only visit</span><button id="public-back">Leave gallery</button></div>
+      <div class="public-notice" id="public-notice"></div>
+    </div>
   </div>
 
   <!-- ===================== MODAL + TOASTS ===================== -->
@@ -228,10 +311,13 @@
   </div>
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-  <script src="js/three.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/museum.js"></script>
-  <script src="js/app.js"></script>
+  <script src="/js/three.min.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/gallery.js"></script>
+  <script src="/js/gallery-viewer.js"></script>
+  <script src="/js/museum.js"></script>
+  <script src="/js/editor.js"></script>
+  <script src="/js/app.js"></script>
 </body>
 </html>

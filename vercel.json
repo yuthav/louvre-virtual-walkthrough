@@ -1,5 +1,9 @@
 {
   "framework": null,
+  "rewrites": [
+    { "source": "/g/:slug", "destination": "/index.html" },
+    { "source": "/studio", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",

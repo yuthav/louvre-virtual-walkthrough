@@ -1,6 +1,8 @@
 const crypto = require('node:crypto');
 const db = require('./_lib/db');
 const a = require('./_lib/auth');
+const C = require('./_lib/consent');
+const { apiError, fail } = require('./_lib/errors');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -38,10 +40,21 @@ module.exports = async function handler(req, res) {
       passwordHash: a.hashPassword(password, salt),
       createdAt: new Date().toISOString()
     };
+    const consents = body.consents || {};
+    if (body.ageConfirmed === false) throw apiError('FORBIDDEN', 'You must be 18 or older.');
+    for (const purpose of ['terms', 'privacy', 'processing']) {
+      if (!consents[purpose]) throw apiError('CONSENT_REQUIRED', 'Consent is required: ' + purpose);
+    }
     await db.hset('louvre:users', email, JSON.stringify(user));
+    for (const purpose of ['terms', 'privacy', 'processing']) {
+      await C.recordConsent(user.id, purpose, C.currentVersion(purpose), req, true);
+    }
+    for (const purpose of ['marketing', 'sharing']) {
+      if (consents[purpose]) await C.recordConsent(user.id, purpose, C.currentVersion(purpose), req, true);
+    }
     a.setSessionCookie(res, a.createToken(user));
     return res.status(200).json({ user: a.publicUser(user) });
   } catch (err) {
-    return a.fail(res, err);
+    return fail(res, err);
   }
 };

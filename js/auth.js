@@ -85,7 +85,14 @@
     const email = $('su-email').value.trim().toLowerCase();
     const password = $('su-password').value;
     const confirm = $('su-confirm').value;
-    const terms = $('su-terms').checked;
+    const ageConfirmed = $('su-age').checked;
+    const consents = {
+      terms: $('su-terms').checked,
+      privacy: $('su-c-privacy').checked,
+      processing: $('su-c-processing').checked,
+      marketing: $('su-c-marketing').checked,
+      sharing: $('su-c-sharing').checked
+    };
     let ok = true;
 
     if (name.length < 2 || !/^[\p{L}\s'’.-]+$/u.test(name)) { setError('su-name', 'Please enter your full name.'); ok = false; }
@@ -94,12 +101,21 @@
       setError('su-password', 'Use 8+ characters, including a letter and a number.'); ok = false;
     }
     if (confirm !== password) { setError('su-confirm', 'Passwords do not match.'); ok = false; }
-    if (!terms) { setError('su-terms', 'Please accept the terms to continue.'); ok = false; }
+    if (!ageConfirmed || !consents.terms || !consents.privacy || !consents.processing) {
+      setError('su-consents', 'Confirm your age and accept the required terms and consents.'); ok = false;
+    }
     if (!ok) return;
 
     busy(form, true);
     try {
-      const data = await api('/api/signup', { method: 'POST', body: JSON.stringify({ name: name, email: email, password: password }) });
+      const data = await api('/api/signup', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: name, email: email, password: password,
+          ageConfirmed: ageConfirmed, consents: consents,
+          version: (window.LOUVRE_CONSENT_VERSIONS || {}).terms
+        })
+      });
       if (window.LouvreUI) window.LouvreUI.toast('Welcome to the Louvre, <b>' + escapeHtml(data.user.name.split(' ')[0]) + '</b>!');
       if (window.LouvreApp) window.LouvreApp.onAuthenticated(data.user);
     } catch (err) {

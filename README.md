@@ -1,85 +1,80 @@
-# Le Louvre — Virtual Walkthrough
+# Le Louvre — Virtual Walkthrough & Gallery Studio
 
-An immersive, browser-based 3D walkthrough of the Musée du Louvre. Visitors create an email account to enter five galleries, walk the halls with the keyboard, and discover 15 masterpieces. Auth runs on Vercel serverless functions with a hosted Redis database — there is no client-side bypass.
+A browser-based 3D Louvre walkthrough with a **Gallery Studio**: signed-in users can own multiple galleries, each on its own plan, customise rooms and walls, place their own photos, publish a read-only link, and export or erase their data.
 
-## Architecture
+## What is built
 
-| Layer | Technology |
-| --- | --- |
-| Front end | Plain HTML / CSS / JavaScript, vendored Three.js r160 (no npm build) |
-| Auth + progress | Vercel Functions in `/api` (Node runtime, zero dependencies) |
-| Database | Upstash Redis (REST API) |
-| Sessions | Signed, HttpOnly, `SameSite=Lax` cookies (HMAC-SHA256 via `AUTH_SECRET`) |
-| Passwords | `scrypt` with a per-user random salt, compared in constant time |
-
-Redis hashes: `louvre:users` (email → user record), `louvre:progress` (user id → discovery ids), `louvre:rl:*` (rate-limit counters).
-
-## Files
-
-```
-index.html              Auth gate + experience UI
-css/styles.css          Museum-inspired responsive theme
-js/data.js              Galleries and artwork content
-js/auth.js              Sign-up / sign-in forms (calls the API)
-js/museum.js            Three.js scene, procedural textures, navigation
-js/app.js               UI wiring, progress, minimap, modals
-js/three.min.js         Vendored Three.js r160 (MIT)
-api/signup.js           POST /api/signup
-api/signin.js           POST /api/signin
-api/signout.js          POST /api/signout
-api/me.js               GET  /api/me
-api/progress.js         GET/PUT /api/progress
-api/_lib/               Shared db / auth helpers (not routed)
-vercel.json             Security headers and cache policy
-.env.example            Environment variable template
-archive/                Previous unrelated app (preserved)
-```
+- **Auth gate** — email sign-up/sign-in, server-side scrypt hashes, HttpOnly signed cookies, age confirmation and separate, versioned, evidenced consents.
+- **Curated tour** — five procedurally built Louvre galleries, 15 works, keyboard navigation, minimap and discovery tracking.
+- **Gallery Studio** at `/studio` (or the ✦ button) — create a free gallery or a paid one via Stripe Checkout, rename it, add rooms and floors, change wall colours and preset decor, upload photos into wall slots, publish/unpublish a share link.
+- **Public galleries** at `/g/<slug>` — read-only 3D view, no account required, no edit controls, no private fields.
+- **Plans, per gallery** — Free (1 room / 5 photos), Creator $10/mo (4 rooms / 100 photos), Studio $25/mo (8 rooms / 2 floors / 300 photos). One Stripe customer, one subscription, one item per gallery; the account is billed the total.
+- **Data rights** — JSON export and explicitly confirmed erasure with pseudonymised append-only logs.
 
 ## Run locally
 
-A plain static server can't run `/api` functions. Use the Vercel CLI:
+A plain static server cannot run the API. Use the Vercel CLI:
 
 ```bash
 npm i -g vercel
-cp .env.example .env.local   # fill in the three values below
-vercel dev
-# visit http://localhost:3000
+cp .env.example .env.local   # fill in the values below
+vercel dev                   # http://localhost:3000
 ```
 
-## Deploy to Vercel (production)
+Environment variables (Vercel Project Settings → Environment Variables, all environments):
 
-1. **Create the database.** In [Upstash Console](https://console.upstash.com), create a Redis database (the free tier is enough). Copy `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` from its **REST API** section.
-2. **Generate a session secret.**
-   ```bash
-   openssl rand -hex 32
-   ```
-3. **Import the repo.** In [Vercel](https://vercel.com/new), choose **Add New → Project → Import** the GitHub repository. No build command, framework preset or output directory is needed — Vercel detects `/api` functions automatically.
-4. **Add environment variables** under Project Settings → Environment Variables, for **Production, Preview and Development**:
-   - `UPSTASH_REDIS_REST_URL`
-   - `UPSTASH_REDIS_REST_TOKEN`
-   - `AUTH_SECRET` — the value from step 2
-5. **Deploy.** Click Deploy. Every push to `main` deploys automatically.
-6. **Verify.** Open the deployment URL, create an account, reload the page (session should persist), walk into a gallery and confirm a discovery appears after refresh.
+- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — Upstash Redis
+- `BLOB_BASE_URL`, `BLOB_READ_WRITE_TOKEN` — photo object storage
+- `AUTH_SECRET` — session signing, generate with `openssl rand -hex 32`
+- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
+- `STRIPE_PRICE_CREATOR`, `STRIPE_PRICE_STUDIO`
 
-### Production checklist
+## Tests
 
-- Use a custom domain with HTTPS (Vercel provisions the certificate automatically).
-- Keep `AUTH_SECRET` stable — rotating it signs everyone out.
-- `Secure` cookies are enabled automatically when `VERCEL_ENV=production`.
-- Sign-up and sign-in are rate-limited to 10 attempts per IP per 15 minutes.
-- `vercel.json` sets CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options` and `no-store` on API responses.
-- Sign-ups are open to everyone by design. Add email verification / invite codes if you want a private beta.
+```bash
+npm test
+```
+
+`tests/run.js` starts local mocks for Redis, Blob and Stripe and exercises 15 contract cases: consent-gated signup, one-free-gallery rule, photo and room limits, webhook signature and replay, publish rules, public-field stripping, stale writes, consent withdrawal and data export.
+
+## Deploy to Vercel
+
+1. Create an Upstash Redis database and copy its REST URL and token.
+2. Create two Stripe recurring prices ($10 and $25) and copy their price ids.
+3. Set the environment variables above for Production, Preview and Development.
+4. Import `yuthav/louvre-virtual-walkthrough`. No build command or output directory is needed; `/api` functions are detected automatically. `vercel.json` supplies the `/g/:slug` rewrite and security headers.
+5. Register the Stripe webhook `POST /api/stripe/webhook` and set `STRIPE_WEBHOOK_SECRET` from its signing secret.
+6. Deploy, then sign up, create a gallery, upgrade with Stripe test mode, publish and open the link in a fresh browser.
 
 ## Controls
 
 | Key | Action |
 | --- | --- |
-| `W` `A` `S` `D` or `↑` `↓` | Walk / strafe |
-| Mouse (click the scene to capture) | Look around |
-| `Q` `E` or `←` `→` | Turn left / right |
+| `W` `A` `S` `D` / arrows | Walk / strafe |
+| Mouse drag (click to capture in the tour) | Look around |
+| `Q` `E` | Turn |
 | `Shift` | Walk faster |
-| `1`–`5` | Teleport to a gallery |
-| `M` / `G` / `H` | Map / Gallery guide / Help |
-| `Esc` | Release the mouse / close panels |
+| `1`–`5` | Tour gallery teleport |
+| `R` `F` | Change floor in a Studio gallery |
+| `M` / `G` / `H` | Map / guide / help |
+| `Esc` | Release mouse / close panels |
 
-> This is an independent, stylised interpretation created for demonstration purposes. It is not affiliated with the Musée du Louvre.
+## Files
+
+```
+index.html, css/styles.css      Auth gate, tour HUD, studio and public views
+js/data.js                      Content, plans, palettes, decor and slot coordinates
+js/auth.js                      Sign-up / sign-in with consent
+js/gallery.js                   Studio API client
+js/editor.js                    Studio editor UI
+js/gallery-viewer.js            Document-driven 3D viewer
+js/museum.js                    Curated Louvre renderer
+js/app.js                       Routing and UI wiring
+api/*                           Vercel Functions: auth, galleries, assets, consent, billing, public
+api/_lib/*                      Shared db, guards, plans, consent, billing and asset helpers
+tests/run.js                    Contract test suite
+docs/                           Design, diagrams, plan and legal drafts
+archive/                        Previous unrelated app (preserved)
+```
+
+Design documents, the build plan, diagrams and the handoff package are in `docs/` and `handoff/`. Video generation remains a designed phase-2 seam and is not implemented or promised at launch.

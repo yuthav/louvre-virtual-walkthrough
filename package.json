@@ -1,0 +1,11 @@
+{
+  "name": "louvre-virtual-walkthrough",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Louvre Studio — personalized 3D galleries with server-side plans and billing",
+  "scripts": {
+    "test": "node tests/run.js",
+    "dev": "vercel dev",
+    "check": "node --check js/app.js && node --check js/auth.js && node --check js/data.js && node --check js/editor.js && node --check js/gallery-viewer.js && node --check js/gallery.js && node --check js/museum.js"
+  }
+}

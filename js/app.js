@@ -283,6 +283,7 @@
       window.LouvreMuseum.recenter();
       toast('Back to the <b>entrance hall</b>');
     });
+    $('public-back').addEventListener('click', () => { window.location.href = '/'; });
 
     $('modal-close').addEventListener('click', hideModal);
     $('modal-ok').addEventListener('click', hideModal);
@@ -311,9 +312,32 @@
     }
   };
 
+  async function openPublic(slug) {
+    $('auth-screen').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('viewport').classList.add('hidden');
+    $('start-overlay').style.display = 'none';
+    $('loading-screen').style.display = 'none';
+    $('public-view').classList.remove('hidden');
+    const topbar = document.querySelector('.topbar');
+    if (topbar) topbar.style.display = 'none';
+    $('public-name').textContent = 'Loading gallery…';
+    try {
+      const data = await window.LouvreStudio.public(slug);
+      $('public-name').textContent = data.gallery.name;
+      $('public-notice').textContent = 'W A S D to walk · drag to look · Q E to turn · R F to change floor';
+      window.LouvreGalleryViewer.open(data.gallery, true, 'public-canvas');
+    } catch (err) {
+      $('public-name').textContent = 'Gallery unavailable';
+      $('public-notice').textContent = err.message || 'This link is not available.';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     window.LouvreAuth.init();
     bindUI();
+    const publicMatch = window.location.pathname.match(/^\/g\/([^/]+)\/?$/);
+    if (publicMatch) { await openPublic(decodeURIComponent(publicMatch[1])); return; }
     const existing = await window.LouvreAuth.currentUser();
     if (existing) window.LouvreApp.onAuthenticated(existing);
   });
