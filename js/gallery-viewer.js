@@ -11,10 +11,10 @@
   let readOnly = false;
   let hostId = null;
 
-  const WALL = new T.MeshStandardMaterial({ color: 0xd1c5af, roughness: .95 });
-  const FLOOR = new T.MeshStandardMaterial({ color: 0x8e877a, roughness: .8 });
-  const TRIM = new T.MeshStandardMaterial({ color: 0xb99657, roughness: .4, metalness: .5 });
-  const PED = new T.MeshStandardMaterial({ color: 0x4a4338, roughness: .7 });
+  const WALL = new T.MeshStandardMaterial({ color: 0xF1EEE4, roughness: .95 });
+  const FLOOR = new T.MeshStandardMaterial({ color: 0x2B3E68, roughness: .8 });
+  const TRIM = new T.MeshStandardMaterial({ color: 0xC8102E, roughness: .4, metalness: .5 });
+  const PED = new T.MeshStandardMaterial({ color: 0x16264D, roughness: .7 });
 
   function addBox(w, h, d, mat, x, y, z, parent) {
     const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);

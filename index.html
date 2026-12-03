@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0c0b10" />
+  <meta name="theme-color" content="#07142B" />
   <meta name="description" content="An immersive 3D walkthrough of the Musée du Louvre. Create a free account to explore the galleries." />
   <title>Le Louvre — Virtual Walkthrough</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -22,21 +22,21 @@
         <svg class="pyramid-art" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="glass" x1="210" y1="40" x2="210" y2="250" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#e9d9ab" stop-opacity=".85"/>
-              <stop offset="1" stop-color="#6d5631" stop-opacity=".25"/>
+              <stop stop-color="#F7F4EC" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#2B4C8C" stop-opacity=".25"/>
             </linearGradient>
             <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-              <stop stop-color="#d9b96f" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#d9b96f" stop-opacity="0"/>
+              <stop stop-color="#C8102E" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#C8102E" stop-opacity="0"/>
             </linearGradient>
           </defs>
-          <path d="M210 42 L392 248 H28 Z" fill="url(#glass)" stroke="#d9b96f" stroke-width="1.4"/>
-          <path d="M210 42 L210 248 M210 42 L119 248 M210 42 L301 248 M28 248 H392 M28 248 L119 42 M392 248 L301 42" stroke="#d9b96f" stroke-opacity=".45" stroke-width=".9"/>
-          <path d="M210 42 L28 248 L392 248 Z" fill="none" stroke="#f3e2b4" stroke-width="1.6"/>
-          <path d="M210 42 L210 248" stroke="#f3e2b4" stroke-opacity=".8"/>
+          <path d="M210 42 L392 248 H28 Z" fill="url(#glass)" stroke="#C8102E" stroke-width="1.4"/>
+          <path d="M210 42 L210 248 M210 42 L119 248 M210 42 L301 248 M28 248 H392 M28 248 L119 42 M392 248 L301 42" stroke="#C8102E" stroke-opacity=".45" stroke-width=".9"/>
+          <path d="M210 42 L28 248 L392 248 Z" fill="none" stroke="#F7F4EC" stroke-width="1.6"/>
+          <path d="M210 42 L210 248" stroke="#F7F4EC" stroke-opacity=".8"/>
           <rect x="0" y="248" width="420" height="2" fill="url(#fade)"/>
-          <path d="M92 262 H328 M120 270 H300" stroke="#d9b96f" stroke-opacity=".35"/>
-          <circle cx="210" cy="42" r="3" fill="#f6e7bd"/>
+          <path d="M92 262 H328 M120 270 H300" stroke="#C8102E" stroke-opacity=".35"/>
+          <circle cx="210" cy="42" r="3" fill="#F7F4EC"/>
         </svg>
         <div class="auth-art-copy">
           <span class="kicker">MUSÉE DU LOUVRE · PARIS</span>
@@ -104,7 +104,7 @@
             <label class="check-row"><input type="checkbox" id="su-c-sharing" /><span>Optional: allow public sharing when I publish a gallery.</span></label>
             <small class="field-error" data-error="su-consents"></small>
           </div>
-          <button class="btn-gold" type="submit">Create account &amp; enter <span>→</span></button>
+          <button class="btn-accent" type="submit">Create account &amp; enter <span>→</span></button>
         </form>
 
         <form id="signin-form" class="auth-form hidden" novalidate>
@@ -119,7 +119,7 @@
             <small class="field-error" data-error="si-password"></small>
           </div>
           <p class="session-note">You'll stay signed in on this device for 30 days.</p>
-          <button class="btn-gold" type="submit">Enter the museum <span>→</span></button>
+          <button class="btn-accent" type="submit">Enter the museum <span>→</span></button>
         </form>
 
         <p class="auth-footnote">Accounts are protected on the server and your discoveries follow you across devices. This is an independent, stylised demonstration — not affiliated with the Musée du Louvre.</p>
@@ -199,7 +199,7 @@
           <span class="kicker">YOUR VISIT BEGINS HERE</span>
           <h2>Welcome, <em id="start-name">Camille</em>.</h2>
           <p>Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk and your <strong>mouse</strong> to look. Prefer keyboard only? Use <kbd>Q</kbd> and <kbd>E</kbd> to turn. Press <kbd>1</kbd>–<kbd>5</kbd> to jump between galleries.</p>
-          <button class="btn-gold" id="start-btn">Begin the walkthrough <span>→</span></button>
+          <button class="btn-accent" id="start-btn">Begin the walkthrough <span>→</span></button>
           <small>Click anywhere in the museum to capture your mouse · Press <kbd>Esc</kbd> to release it</small>
         </div>
       </div>
@@ -306,7 +306,7 @@
     <div class="modal-card">
       <div class="modal-head"><h3 id="modal-title">Terms of visit</h3><button id="modal-close">×</button></div>
       <div class="modal-body" id="modal-body"></div>
-      <button class="btn-gold btn-sm" id="modal-ok">Got it</button>
+      <button class="btn-accent btn-sm" id="modal-ok">Got it</button>
     </div>
   </div>
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
