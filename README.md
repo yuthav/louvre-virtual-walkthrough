@@ -39,6 +39,10 @@ npm test
 
 ## Deploy to Vercel
 
+Every push to `main` is verified and deployed by `.github/workflows/ci-deploy.yml`. Add these three repository secrets before the first push: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. Pull requests run the tests and syntax check without deploying. Locally, set the same three variables and run `./scripts/deploy.ps1` for the same sequence.
+
+Manual setup, if you prefer:
+
 1. Create an Upstash Redis database and copy its REST URL and token.
 2. Create two Stripe recurring prices ($10 and $25) and copy their price ids.
 3. Set the environment variables above for Production, Preview and Development.

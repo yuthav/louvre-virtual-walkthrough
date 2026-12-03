@@ -35,7 +35,7 @@ All application tasks from `docs/plans/2026-12-02-personalized-galleries-plan.md
 
 ## Blocking production inputs
 
-1. **Vercel login** — `vercel build` returned `login_required`; no deployment or build verification was possible here. Use `vercel login` or set `VERCEL_TOKEN`, then `vercel build` and `vercel deploy --prod`.
+1. **Vercel login** — `vercel build` returned `login_required`; no deployment or build verification was possible here. For automated deployment, add `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets; `.github/workflows/ci-deploy.yml` then verifies and deploys every push to `main`. Locally, set the same three variables and run `./scripts/deploy.ps1`.
 2. **Environment variables** — all keys in `.env.example` must be set for Production, Preview and Development.
 3. **Stripe prices and webhook** — create the $10 and $25 recurring prices, set `STRIPE_PRICE_CREATOR` / `STRIPE_PRICE_STUDIO`, and register `POST /api/stripe/webhook` with the signing secret in `STRIPE_WEBHOOK_SECRET`.
 4. **Legal review** — the three drafted legal pages contain real-looking placeholders and must be reviewed by counsel before launch.
