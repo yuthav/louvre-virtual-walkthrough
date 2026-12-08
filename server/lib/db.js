@@ -19,7 +19,7 @@ async function command(args) {
     res = await fetch(URL, {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
-      body: JSON.stringify([args]),
+      body: JSON.stringify(args),
       cache: 'no-store'
     });
   } catch (err) {

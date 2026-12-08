@@ -19,9 +19,11 @@ const redisServer = http.createServer((req, res) => {
   let raw = '';
   req.on('data', (c) => { raw += c; });
   req.on('end', () => {
-    let commands = [];
-    try { commands = JSON.parse(raw || '[]'); } catch (e) { commands = []; }
-    writeJson(res, commands.map(([cmd, key, field, value]) => {
+    let parsed = [];
+    try { parsed = JSON.parse(raw || '[]'); } catch (e) { parsed = []; }
+    const single = Array.isArray(parsed) && parsed.length > 0 && !Array.isArray(parsed[0]);
+    const commands = single ? [parsed] : (Array.isArray(parsed) ? parsed : []);
+    const results = commands.map(([cmd, key, field, value]) => {
       if (cmd === 'HGET') {
         const h = redis.get(key) || {};
         return { result: Object.prototype.hasOwnProperty.call(h, field) ? h[field] : null };
@@ -32,7 +34,8 @@ const redisServer = http.createServer((req, res) => {
       if (cmd === 'INCR') { const n = (redis.get(key) || 0) + 1; redis.set(key, n); return { result: n }; }
       if (cmd === 'EXPIRE') return { result: 1 };
       return { result: null };
-    }));
+    });
+    writeJson(res, single ? results[0] : results);
   });
 });
 
