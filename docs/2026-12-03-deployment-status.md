@@ -7,7 +7,8 @@ Synergetics · 2026-12-03
 - **Production:** https://louvre-virtual-walkthrough.vercel.app
 - **GitHub:** https://github.com/yuthav/louvre-virtual-walkthrough
 - Vercel project: `yuthav-gmailcoms-projects/louvre-virtual-walkthrough`, linked to GitHub, Deployment Protection disabled, HTTPS active.
-- Verified in a browser: the production site loads with the French-tricolor theme and no rendering errors. The `/api/me` call currently returns 503 because the environment variables below are not yet configured.
+- Verified in a browser: the production site loads with the French-tricolor theme and no rendering errors. Accounts, galleries, country starter galleries and photo storage were verified live on 2026-12-09.
+- Live smoke test (2026-12-09): signup → `/api/me` → signin → `/api/galleries` → asset upload → private asset GET → asset DELETE all returned expected results. Nested routes (`/api/data/export`, `/api/stripe/webhook`, `/api/assets/:id`, `/api/public/:slug`) reach the function.
 
 ## Built in this repository
 
@@ -32,23 +33,28 @@ All application tasks from `docs/plans/2026-12-02-personalized-galleries-plan.md
 | D4 public view | done | `js/app.js`, `index.html` |
 | E1 legal pages | done | `terms.html`, `privacy.html`, `disclaimer.html` |
 | E2 walk-through | scripted | `tests/walkthrough.md` |
-| E3 deploy | **blocked** | needs Vercel credentials and the production values below |
+| E3 deploy | done | Vercel Production + GitHub CI |
 
 ## Verification done here
 
-- `npm test` runs 17 named contract test files against in-memory Redis, Blob and Stripe mocks: 17/17 pass.
-- `npm run check` syntax-checks all browser scripts.
+- `npm test` runs 19 named contract test files against in-memory Redis, Blob and Stripe mocks: 19/19 pass.
+- `npm run check` syntax-checks all browser scripts and the API dispatcher/server modules.
 - Browser walk-through against a local Vercel-like server: signup with consent, Studio, gallery creation, 3D open and a published public link all worked without console errors.
 
-## Blocking production inputs
+## Remaining before commercial launch
 
-1. **Vercel login** — `vercel build` returned `login_required`; no deployment or build verification was possible here. For automated deployment, add `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets; `.github/workflows/ci-deploy.yml` then verifies and deploys every push to `main`. Locally, set the same three variables and run `./scripts/deploy.ps1`.
-2. **Environment variables** — all keys in `.env.example` must be set for Production, Preview and Development.
-3. **Stripe prices and webhook** — create the $10 and $25 recurring prices, set `STRIPE_PRICE_CREATOR` / `STRIPE_PRICE_STUDIO`, and register `POST /api/stripe/webhook` with the signing secret in `STRIPE_WEBHOOK_SECRET`.
-4. **Legal review** — the three drafted legal pages contain real-looking placeholders and must be reviewed by counsel before launch.
-5. **Function count** — the first deploy attempt failed because the Hobby plan allows 12 Serverless Functions and the app had 18 route files. All routes now live under `server/routes/` behind one dispatcher, `api/[...path].js`, so the deployment uses a single function with no front-end changes.
-6. **Blob REST client** — `server/lib/blob.js` uses `BLOB_BASE_URL` + token. Confirm the store URL format against the Vercel Blob instance during Preview; if the REST shape differs, swap in the `@vercel/blob` SDK without changing the route contract.
-7. **Webhook raw body** — `server/routes/stripe/webhook.js` verifies a raw body when the platform supplies one and otherwise reconstructs it from the parsed JSON. Confirm signature verification in Preview; if Stripe rejects it, configure the route to expose raw bytes.
+1. **Stripe prices and webhook** — verify the $10/$25 recurring prices in `STRIPE_PRICE_CREATOR` / `STRIPE_PRICE_STUDIO`, register `POST /api/stripe/webhook` with the signing secret in `STRIPE_WEBHOOK_SECRET`, and run one test-mode checkout end-to-end.
+2. **Legal review** — the three drafted legal pages must be reviewed by counsel before launch.
+3. **Webhook raw body** — `server/routes/stripe/webhook.js` verifies a raw body when the platform supplies one and otherwise reconstructs it from the parsed JSON. Confirm signature verification with a real Stripe test event.
+
+## Resolved during deployment
+
+- **Vercel login / build** — CLI login succeeded; `outputDirectory: "."` and a no-op build script fixed the static build; GitHub CI is connected on push to `main`.
+- **Function count** — the Hobby 12-function cap was hit with 18 route files. All routes now live under `server/routes/` behind a single dispatcher, `api/[...path].js`.
+- **Nested API routing** — Vercel's generated route matched only one path segment; an explicit `/api/(.*)` rewrite in `vercel.json` now sends every depth to the dispatcher.
+- **Upstash REST format** — the single-command endpoint needs a flat command array; `server/lib/db.js` was corrected after a live 502 (`unsupported arg type: "["`).
+- **Blob REST client** — `server/lib/blob.js` now uses Vercel Blob's REST API (PUT `/?pathname=`, private CDN GET, POST `/delete`); live upload/get/delete verified.
+- **Environment variables** — the nine keys in `.env.example` are configured in Vercel and activated by a redeploy.
 
 ## Designed but not built
 
