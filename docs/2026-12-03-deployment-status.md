@@ -2,6 +2,13 @@
 
 Synergetics · 2026-12-03
 
+## Published
+
+- **Production:** https://louvre-virtual-walkthrough.vercel.app
+- **GitHub:** https://github.com/yuthav/louvre-virtual-walkthrough
+- Vercel project: `yuthav-gmailcoms-projects/louvre-virtual-walkthrough`, linked to GitHub, Deployment Protection disabled, HTTPS active.
+- Verified in a browser: the production site loads with the French-tricolor theme and no rendering errors. The `/api/me` call currently returns 503 because the environment variables below are not yet configured.
+
 ## Built in this repository
 
 All application tasks from `docs/plans/2026-12-02-personalized-galleries-plan.md` are implemented:
