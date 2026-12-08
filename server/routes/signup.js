@@ -2,6 +2,8 @@ const crypto = require('node:crypto');
 const db = require('../lib/db');
 const a = require('../lib/auth');
 const C = require('../lib/consent');
+const G = require('../lib/gallery');
+const COUNTRY = require('../lib/country');
 const { apiError, fail } = require('../lib/errors');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -31,11 +33,14 @@ module.exports = async function handler(req, res) {
       return res.status(409).json({ error: 'An account with this email already exists. Try signing in.' });
     }
 
+    const detected = COUNTRY.fromRequest(req, body.country);
     const salt = crypto.randomBytes(16).toString('hex');
     const user = {
       id: 'visitor_' + crypto.randomUUID().replace(/-/g, ''),
       name: name,
       email: email,
+      country: detected.country,
+      countrySource: detected.source,
       salt: salt,
       passwordHash: a.hashPassword(password, salt),
       createdAt: new Date().toISOString()
@@ -53,7 +58,15 @@ module.exports = async function handler(req, res) {
       if (consents[purpose]) await C.recordConsent(user.id, purpose, C.currentVersion(purpose), req, true);
     }
     a.setSessionCookie(res, a.createToken(user));
-    return res.status(200).json({ user: a.publicUser(user) });
+    /* Free accounts start with their country-specific starter gallery. */
+    const doc = G.newGalleryDocument(user.id, 'free', 'My Gallery');
+    COUNTRY.seedGallery(doc, detected.country);
+    await db.hset(G.KEY, doc.id, JSON.stringify(doc));
+    await G.setOwnerIndex(user.id, [doc.id]);
+    return res.status(200).json({
+      user: a.publicUser(user),
+      gallery: { id: doc.id, name: doc.name, country: doc.country }
+    });
   } catch (err) {
     return fail(res, err);
   }

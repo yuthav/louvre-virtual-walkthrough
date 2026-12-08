@@ -5,11 +5,10 @@ module.exports = async function run(h) {
 
   const a = await h.signup(h);
   const c = h.cookie(a.token);
-  let res = h.mkRes();
-  await h.handlers.galleries(h.mkReq('POST', { plan: 'free', name: 'Photos' }, { cookie: c }), res);
-  const id = h.body(res).gallery.id;
+  const id = a.gallery.id;
+  await h.clearStarter(c, id);
 
-  res = h.mkRes();
+  let res = h.mkRes();
   await h.handlers.assets(h.mkReq('POST', Buffer.alloc(4194304, 1), { cookie: c, 'x-gallery-id': id, 'x-mime': 'image/jpeg' }), res);
   h.assert.equal(res.statusCode, 201);
   res = h.mkRes();
@@ -33,10 +32,9 @@ module.exports = async function run(h) {
   h.assert.equal(h.body(res).error, 'ASSET_LIMIT');
 
   const b = await h.signup(h);
-  await h.handlers.galleries(h.mkReq('POST', { plan: 'free', name: 'Rate' }, { cookie: h.cookie(b.token) }), h.mkRes());
-  const listRes = h.mkRes();
-  await h.handlers.galleries(h.mkReq('GET', null, { cookie: h.cookie(b.token) }), listRes);
+  const bid = b.gallery.id;
+  await h.clearStarter(h.cookie(b.token), bid);
   res = h.mkRes();
-  await h.handlers.assets(h.mkReq('POST', small, { cookie: h.cookie(b.token), 'x-gallery-id': h.body(listRes).galleries[0].id, 'x-mime': 'image/jpeg' }), res);
+  await h.handlers.assets(h.mkReq('POST', small, { cookie: h.cookie(b.token), 'x-gallery-id': bid, 'x-mime': 'image/jpeg' }), res);
   h.assert.equal(res.statusCode, 201);
 };

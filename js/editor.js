@@ -120,7 +120,8 @@
     const decors = (window.LOUVRE_DECOR_PRESETS || []).map((d) => '<option ' + (target.room.decor === d ? 'selected' : '') + '>' + esc(d) + '</option>').join('');
     const slots = Array.from({ length: 5 }, (_, i) => {
       const photo = (target.room.photos || [])[i];
-      return '<span class="slot ' + (photo ? 'full' : '') + '" title="' + (photo ? esc(photo.assetId) : 'Empty slot') + '">' + (photo ? '▣' : '·') + '</span>';
+      const label = photo ? (photo.title ? photo.title + (photo.artist ? ' — ' + photo.artist : '') : photo.assetId) : 'Empty slot';
+      return '<span class="slot ' + (photo ? 'full' : '') + '" title="' + esc(label) + '">' + (photo ? (photo.starter ? '◇' : '▣') : '·') + '</span>';
     }).join('');
     $('studio-detail').innerHTML = '<div class="studio-detail-body"><h4>' + esc(target.room.name) + '</h4>' +
       '<div class="studio-row"><span>Floor</span><strong>' + target.floor + '</strong></div>' +

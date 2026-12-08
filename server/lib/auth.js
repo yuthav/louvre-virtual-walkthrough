@@ -16,7 +16,10 @@ function assertConfigured() {
 }
 
 function publicUser(user) {
-  return { id: user.id, name: user.name, email: user.email, createdAt: user.createdAt };
+  return {
+    id: user.id, name: user.name, email: user.email, createdAt: user.createdAt,
+    country: user.country || 'FR', countrySource: user.countrySource || 'default'
+  };
 }
 
 function hashPassword(password, salt) {

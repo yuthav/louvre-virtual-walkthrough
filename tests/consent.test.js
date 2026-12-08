@@ -18,9 +18,7 @@ module.exports = async function run(h) {
   await h.handlers.withdraw(h.mkReq('POST', { purpose: 'sharing' }, { cookie: c }), res);
   h.assert.equal(res.statusCode, 200);
 
-  res = h.mkRes();
-  await h.handlers.galleries(h.mkReq('POST', { plan: 'free', name: 'G' }, { cookie: c }), res);
-  const id = h.body(res).gallery.id;
+  const id = a.gallery.id;
   await h.activateSubscription(a.userId, id, 'creator');
   res = h.mkRes();
   await h.handlers.publish(h.mkReq('POST', { published: true }, { cookie: c, _query: { id: id } }), res);

@@ -23,6 +23,40 @@
     return m;
   }
 
+  /* Curated starter works have no uploaded asset — draw a museum label locally. */
+  function starterTexture(photo) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512; canvas.height = 384;
+    const c = canvas.getContext('2d');
+    const grad = c.createLinearGradient(0, 0, 512, 384);
+    grad.addColorStop(0, '#0B1B39');
+    grad.addColorStop(1, '#1E335E');
+    c.fillStyle = grad; c.fillRect(0, 0, 512, 384);
+    c.strokeStyle = '#F7F4EC'; c.lineWidth = 3; c.strokeRect(18, 18, 476, 348);
+    c.fillStyle = '#C8102E'; c.fillRect(32, 32, 64, 4);
+    c.fillStyle = '#B9C4D8';
+    c.font = '600 15px Georgia, serif';
+    c.fillText('THE PRIVATE COLLECTION', 32, 62);
+    c.fillStyle = '#F7F4EC';
+    c.font = 'italic 30px Georgia, serif';
+    const words = String(photo.title || 'Untitled').split(' ');
+    const lines = [];
+    let line = '';
+    for (const w of words) {
+      const test = line ? line + ' ' + w : w;
+      if (c.measureText(test).width > 420 && line) { lines.push(line); line = w; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    lines.slice(0, 4).forEach((l, i) => c.fillText(l, 32, 130 + i * 44));
+    c.fillStyle = '#D8B15A';
+    c.font = '18px Georgia, serif';
+    c.fillText(String(photo.artist || ''), 32, 332);
+    const tex = new T.CanvasTexture(canvas);
+    tex.colorSpace = T.SRGBColorSpace;
+    return tex;
+  }
+
   function build() {
     scene = new T.Scene();
     scene.background = new T.Color(0x0e0d12);
@@ -54,10 +88,15 @@
           const plane = new T.Mesh(new T.PlaneGeometry(1.4, 1), new T.MeshBasicMaterial({ color: 0x8a7f6e }));
           plane.position.set(cx + slot.x, baseY + slot.y, cz - 3.55);
           scene.add(plane);
-          new T.TextureLoader().load('/api/assets/' + encodeURIComponent(photo.assetId), (tex) => {
-            tex.colorSpace = T.SRGBColorSpace;
-            plane.material.map = tex; plane.material.needsUpdate = true;
-          });
+          if (photo.starter) {
+            plane.material.map = starterTexture(photo);
+            plane.material.needsUpdate = true;
+          } else {
+            new T.TextureLoader().load('/api/assets/' + encodeURIComponent(photo.assetId), (tex) => {
+              tex.colorSpace = T.SRGBColorSpace;
+              plane.material.map = tex; plane.material.needsUpdate = true;
+            });
+          }
         });
       });
       const light = new T.PointLight(0xffd9a0, 1.2, 18, 2);

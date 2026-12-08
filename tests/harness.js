@@ -92,14 +92,16 @@ async function signup(h, overrides) {
   const res = mkRes();
   await h.handlers.signup(mkReq('POST', {
     name: o.name || 'Camille Dubois', email: email, password: o.password || 'Louvre2026',
+    country: o.country,
     ageConfirmed: o.ageConfirmed !== false,
     version: o.version || '2026-12-02',
     consents: o.consents || { terms: true, privacy: true, processing: true, sharing: true }
   }, {
+    'x-vercel-ip-country': o.ipCountry,
     'x-forwarded-for': '10.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255),
     'user-agent': 'contract-test'
   }), res);
-  return { res: res, email: email, token: tokenFrom(res), userId: body(res).user && body(res).user.id };
+  return { res: res, email: email, token: tokenFrom(res), userId: body(res).user && body(res).user.id, gallery: body(res).gallery };
 }
 
 async function activateSubscription(h, userId, galleryId, plan) {
@@ -120,6 +122,17 @@ async function activateSubscription(h, userId, galleryId, plan) {
   const sig = crypto.createHmac('sha256', 'whsec_test').update(ts + '.' + raw).digest('hex');
   const res = mkRes();
   await h.handlers.webhook(mkReq('POST', raw, { 'stripe-signature': 't=' + ts + ',v1=' + sig }), res);
+  return res;
+}
+
+async function clearStarter(h, cookie, id) {
+  let res = mkRes();
+  await h.handlers.galleryById(mkReq('GET', null, { cookie: cookie, _query: { id: id } }), res);
+  const doc = body(res).gallery;
+  if (!doc || !doc.floors || !doc.floors[0] || !doc.floors[0].rooms[0]) return;
+  doc.floors[0].rooms[0].photos = [];
+  res = mkRes();
+  await h.handlers.galleryById(mkReq('PUT', { document: doc, expectedUpdatedAt: doc.updatedAt }, { cookie: cookie, _query: { id: id } }), res);
   return res;
 }
 
@@ -159,13 +172,15 @@ async function start() {
     errors: require(path.join(ROOT, 'server/lib/errors.js')),
     entitlement: require(path.join(ROOT, 'server/lib/entitlement.js')),
     consentLib: require(path.join(ROOT, 'server/lib/consent.js')),
-    galleryLib: require(path.join(ROOT, 'server/lib/gallery.js'))
+    galleryLib: require(path.join(ROOT, 'server/lib/gallery.js')),
+    countryLib: require(path.join(ROOT, 'server/lib/country.js'))
   };
 
   return {
     ROOT: ROOT, handlers: handlers, redis: redis, blobs: blobs, subscriptions: subscriptions,
     mkRes: mkRes, mkReq: mkReq, body: body, cookie: cookie, tokenFrom: tokenFrom,
     signup: (o) => signup({ handlers: handlers }, o),
+    clearStarter: (cookie, id) => clearStarter({ handlers: handlers }, cookie, id),
     activateSubscription: (userId, galleryId, plan) => activateSubscription({ handlers: handlers }, userId, galleryId, plan),
     assert: assert, crypto: crypto,
     stop: () => { redisServer.close(); blobServer.close(); stripeServer.close(); }

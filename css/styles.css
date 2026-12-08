@@ -136,6 +136,15 @@ kbd {
   border: 1px solid rgba(200,16,46,.18); border-radius: 2px; color: var(--cream);
   font-size: 13px; outline: none; transition: border-color .2s, background .2s, box-shadow .2s;
 }
+.input-wrap select {
+  width: 100%; padding: 12px 14px 12px 38px; background: rgba(255,255,255,.035);
+  border: 1px solid rgba(200,16,46,.18); border-radius: 2px; color: var(--cream);
+  font-size: 13px; outline: none; transition: border-color .2s, background .2s, box-shadow .2s;
+  appearance: none; cursor: pointer;
+}
+.input-wrap select option { background: #07142B; color: #F7F4EC; }
+.input-wrap select:focus { border-color: var(--accent); background: rgba(200,16,46,.05); box-shadow: 0 0 0 3px rgba(200,16,46,.08); }
+.field-hint { color: #8C97B2; font-size: 11px; line-height: 1.4; }
 .input-wrap input::placeholder { color: #6E7C99; }
 .input-wrap input[type="password"] { padding-right: 42px; }
 .input-wrap input:focus { border-color: var(--accent); background: rgba(200,16,46,.05); box-shadow: 0 0 0 3px rgba(200,16,46,.08); }

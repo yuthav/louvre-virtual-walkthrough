@@ -86,6 +86,7 @@
     const password = $('su-password').value;
     const confirm = $('su-confirm').value;
     const ageConfirmed = $('su-age').checked;
+    const country = ($('su-country') || {}).value || '';
     const consents = {
       terms: $('su-terms').checked,
       privacy: $('su-c-privacy').checked,
@@ -111,12 +112,12 @@
       const data = await api('/api/signup', {
         method: 'POST',
         body: JSON.stringify({
-          name: name, email: email, password: password,
+          name: name, email: email, password: password, country: country,
           ageConfirmed: ageConfirmed, consents: consents,
           version: (window.LOUVRE_CONSENT_VERSIONS || {}).terms
         })
       });
-      if (window.LouvreUI) window.LouvreUI.toast('Welcome to the Louvre, <b>' + escapeHtml(data.user.name.split(' ')[0]) + '</b>!');
+      if (window.LouvreUI) window.LouvreUI.toast('Welcome, <b>' + escapeHtml(data.user.name.split(' ')[0]) + '</b>! Your starter gallery is ready.');
       if (window.LouvreApp) window.LouvreApp.onAuthenticated(data.user);
     } catch (err) {
       setError('su-email', err.message);
@@ -187,7 +188,7 @@
             terms ? 'Terms of visit' : 'Privacy policy',
             terms
               ? '<p>This is a free, demonstration virtual walkthrough of the Musée du Louvre. The museum, its galleries and its artworks are represented in a stylised, interpretive way — this experience is not affiliated with the Musée du Louvre.</p><p>Navigate respectfully, enjoy the art, and come back any time. Accounts may be closed on request.</p>'
-              : '<p>We store your name, email address, a salted one-way password hash, and the masterpieces you have discovered. Passwords are hashed on the server and never stored in plain text.</p><p>Your session is kept in a secure, HttpOnly cookie. We use no advertising or third-party analytics. Google Fonts may be requested from Google’s servers to render the typography.</p>'
+              : '<p>We store your name, email address, country (or a two-letter code inferred from your connection), a salted one-way password hash, and the masterpieces you have discovered. Passwords are hashed on the server and never stored in plain text.</p><p>Your session is kept in a secure, HttpOnly cookie. We use no advertising or third-party analytics. Google Fonts may be requested from Google’s servers to render the typography.</p>'
           );
         }
       });
@@ -201,6 +202,10 @@
   async function signOut() {
     try { await api('/api/signout', { method: 'POST' }); } catch (err) { /* still leave the app */ }
   }
+  async function updateCountry(country) {
+    const data = await api('/api/me', { method: 'POST', body: JSON.stringify({ country: country }) });
+    return data.user || null;
+  }
 
-  window.LouvreAuth = { init: init, currentUser: currentUser, signOut: signOut };
+  window.LouvreAuth = { init: init, currentUser: currentUser, signOut: signOut, updateCountry: updateCountry };
 })();

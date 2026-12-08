@@ -1,11 +1,9 @@
 module.exports = async function run(h) {
   const a = await h.signup(h);
   const c = h.cookie(a.token);
-  let res = h.mkRes();
-  await h.handlers.galleries(h.mkReq('POST', { plan: 'free', name: 'Billing' }, { cookie: c }), res);
-  const id = h.body(res).gallery.id;
+  const id = a.gallery.id;
 
-  res = h.mkRes();
+  let res = h.mkRes();
   await h.handlers.checkout(h.mkReq('POST', { galleryId: id, plan: 'creator', origin: 'http://localhost' }, { cookie: c }), res);
   h.assert.equal(res.statusCode, 200);
   h.assert.ok(h.body(res).url);

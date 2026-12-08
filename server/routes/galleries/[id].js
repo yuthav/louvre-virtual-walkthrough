@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
       for (const floor of doc.floors || []) {
         for (const room of floor.rooms || []) {
           for (const photo of room.photos || []) {
-            try { await A.deleteAsset(photo.assetId); } catch (e) { /* already gone */ }
+            try { if (photo.assetId) await A.deleteAsset(photo.assetId); } catch (e) { /* already gone */ }
           }
         }
       }

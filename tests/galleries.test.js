@@ -2,9 +2,10 @@ module.exports = async function run(h) {
   const a = await h.signup(h);
   const c = h.cookie(a.token);
   let res = h.mkRes();
-  await h.handlers.galleries(h.mkReq('POST', { plan: 'free', name: 'My First' }, { cookie: c }), res);
-  h.assert.equal(res.statusCode, 201);
-  const id = h.body(res).gallery.id;
+  await h.handlers.galleries(h.mkReq('GET', null, { cookie: c }), res);
+  h.assert.equal(res.statusCode, 200);
+  h.assert.equal(h.body(res).galleries.length, 1, 'starter gallery seeded at signup');
+  const id = h.body(res).galleries[0].id;
 
   res = h.mkRes();
   await h.handlers.galleries(h.mkReq('POST', { plan: 'free', name: 'Second' }, { cookie: c }), res);

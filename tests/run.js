@@ -9,6 +9,7 @@ const FILES = [
   'db.test.js',
   'entitlement.test.js',
   'signup-consent.test.js',
+  'country.test.js',
   'consent.test.js',
   'galleries.test.js',
   'public.test.js',

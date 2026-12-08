@@ -80,6 +80,36 @@
             <div class="input-wrap"><span class="input-icon">✉</span><input id="su-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
             <small class="field-error" data-error="su-email"></small>
           </div>
+          <div class="field">
+            <label for="su-country">Your country</label>
+            <div class="input-wrap"><span class="input-icon">◎</span><select id="su-country" autocomplete="country">
+              <option value="">Detect automatically</option>
+              <option value="AR">Argentina</option>
+              <option value="AU">Australia</option>
+              <option value="BR">Brazil</option>
+              <option value="CA">Canada</option>
+              <option value="CN">China</option>
+              <option value="FR">France</option>
+              <option value="DE">Germany</option>
+              <option value="IN">India</option>
+              <option value="ID">Indonesia</option>
+              <option value="IE">Ireland</option>
+              <option value="IT">Italy</option>
+              <option value="JP">Japan</option>
+              <option value="MX">Mexico</option>
+              <option value="NL">Netherlands</option>
+              <option value="RU">Russia</option>
+              <option value="SA">Saudi Arabia</option>
+              <option value="ZA">South Africa</option>
+              <option value="KR">South Korea</option>
+              <option value="ES">Spain</option>
+              <option value="TR">Turkey</option>
+              <option value="GB">United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="EU">European Union (surprise me)</option>
+            </select></div>
+            <small class="field-hint">We check your connection to place a starter collection in your free gallery.</small>
+          </div>
           <div class="field-row">
             <div class="field">
               <label for="su-password">Password</label>
@@ -95,7 +125,7 @@
           </div>
           <div class="consent-block">
             <span class="panel-label">BEFORE WE BEGIN</span>
-            <p class="notice-copy">We process your name, email, gallery content and photos. Data is currently stored in the United States and India. Read the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>, <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/disclaimer.html" target="_blank" rel="noopener">Disclaimer</a>.</p>
+            <p class="notice-copy">We process your name, email, country, gallery content and photos. Country is taken from your selection or your connection to place a starter collection. Data is currently stored in the United States and India. Read the <a href="/terms.html" target="_blank" rel="noopener">Terms of Use</a>, <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/disclaimer.html" target="_blank" rel="noopener">Disclaimer</a>.</p>
             <label class="check-row"><input type="checkbox" id="su-age" /><span>I confirm I am 18 years of age or older.</span></label>
             <label class="check-row"><input type="checkbox" id="su-terms" /><span>I accept the Terms of Use.</span></label>
             <label class="check-row"><input type="checkbox" id="su-c-privacy" /><span>I have read the Privacy Policy and consent to the processing described in it.</span></label>

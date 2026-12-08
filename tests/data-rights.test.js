@@ -1,11 +1,9 @@
 module.exports = async function run(h) {
   const a = await h.signup(h);
   const c = h.cookie(a.token);
-  let res = h.mkRes();
-  await h.handlers.galleries(h.mkReq('POST', { plan: 'free', name: 'Rights' }, { cookie: c }), res);
-  const id = h.body(res).gallery.id;
+  const id = a.gallery.id;
 
-  res = h.mkRes();
+  let res = h.mkRes();
   await h.handlers.dataExport(h.mkReq('GET', null, { cookie: c }), res);
   h.assert.equal(res.statusCode, 200);
   const e = h.body(res);
