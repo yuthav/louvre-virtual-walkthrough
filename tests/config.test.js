@@ -4,6 +4,7 @@ module.exports = async function run(h) {
   const root = h.ROOT;
   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
   h.assert.deepEqual(cfg.rewrites, [
+    { source: '/api/(.*)', destination: '/api/[...path]?...path=$1' },
     { source: '/g/:slug', destination: '/index.html' },
     { source: '/studio', destination: '/index.html' }
   ]);
