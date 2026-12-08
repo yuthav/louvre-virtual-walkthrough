@@ -1,10 +1,10 @@
-const db = require('../_lib/db');
-const C = require('../_lib/consent');
-const G = require('../_lib/gallery');
-const A = require('../_lib/assets');
-const B = require('../_lib/billing');
-const auth = require('../_lib/auth');
-const { fail, allow, apiError } = require('../_lib/errors');
+const db = require('../../lib/db');
+const C = require('../../lib/consent');
+const G = require('../../lib/gallery');
+const A = require('../../lib/assets');
+const B = require('../../lib/billing');
+const auth = require('../../lib/auth');
+const { fail, allow, apiError } = require('../../lib/errors');
 
 module.exports = async function handler(req, res) {
   try {

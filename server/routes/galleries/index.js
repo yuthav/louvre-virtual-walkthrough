@@ -1,9 +1,9 @@
-const db = require('../_lib/db');
-const G = require('../_lib/gallery');
-const E = require('../_lib/entitlement');
-const B = require('../_lib/billing');
-const { fail, allow, apiError } = require('../_lib/errors');
-const auth = require('../_lib/auth');
+const db = require('../../lib/db');
+const G = require('../../lib/gallery');
+const E = require('../../lib/entitlement');
+const B = require('../../lib/billing');
+const { fail, allow, apiError } = require('../../lib/errors');
+const auth = require('../../lib/auth');
 
 module.exports = async function handler(req, res) {
   try {

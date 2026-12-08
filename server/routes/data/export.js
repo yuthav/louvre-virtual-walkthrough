@@ -1,9 +1,9 @@
-const db = require('../_lib/db');
-const C = require('../_lib/consent');
-const G = require('../_lib/gallery');
-const B = require('../_lib/billing');
-const A = require('../_lib/assets');
-const { fail, allow } = require('../_lib/errors');
+const db = require('../../lib/db');
+const C = require('../../lib/consent');
+const G = require('../../lib/gallery');
+const B = require('../../lib/billing');
+const A = require('../../lib/assets');
+const { fail, allow } = require('../../lib/errors');
 
 module.exports = async function handler(req, res) {
   try {

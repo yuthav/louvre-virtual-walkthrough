@@ -1,5 +1,5 @@
 module.exports = async function run(h) {
-  const db = require(h.ROOT + '/api/_lib/db.js');
+  const db = require(h.ROOT + '/server/lib/db.js');
   await db.hset('louvre:test', 'a', '1');
   h.assert.equal(await db.hget('louvre:test', 'a'), '1');
   h.assert.equal(await db.hget('louvre:test', 'missing'), null);

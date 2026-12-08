@@ -74,8 +74,9 @@ js/editor.js                    Studio editor UI
 js/gallery-viewer.js            Document-driven 3D viewer
 js/museum.js                    Curated Louvre renderer
 js/app.js                       Routing and UI wiring
-api/*                           Vercel Functions: auth, galleries, assets, consent, billing, public
-api/_lib/*                      Shared db, guards, plans, consent, billing and asset helpers
+api/[[...path]].js              The single Vercel Function that dispatches every /api route
+server/routes/*                 Route handlers (auth, galleries, assets, consent, billing, public)
+server/lib/*                    Shared db, guards, plans, consent, billing and asset helpers
 tests/run.js                    Contract test suite
 docs/                           Design, diagrams, plan and legal drafts
 archive/                        Previous unrelated app (preserved)

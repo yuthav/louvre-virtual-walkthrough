@@ -1,5 +1,5 @@
-const db = require('./_lib/db');
-const a = require('./_lib/auth');
+const db = require('../lib/db');
+const a = require('../lib/auth');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {

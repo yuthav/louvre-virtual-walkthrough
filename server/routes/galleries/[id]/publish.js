@@ -1,10 +1,10 @@
 const crypto = require('node:crypto');
-const G = require('../../_lib/gallery');
-const E = require('../../_lib/entitlement');
-const B = require('../../_lib/billing');
-const C = require('../../_lib/consent');
-const db = require('../../_lib/db');
-const { fail, allow, apiError } = require('../../_lib/errors');
+const G = require('../../../lib/gallery');
+const E = require('../../../lib/entitlement');
+const B = require('../../../lib/billing');
+const C = require('../../../lib/consent');
+const db = require('../../../lib/db');
+const { fail, allow, apiError } = require('../../../lib/errors');
 
 module.exports = async function handler(req, res) {
   try {

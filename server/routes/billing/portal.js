@@ -1,7 +1,7 @@
-const G = require('../_lib/gallery');
-const B = require('../_lib/billing');
-const auth = require('../_lib/auth');
-const { fail, allow } = require('../_lib/errors');
+const G = require('../../lib/gallery');
+const B = require('../../lib/billing');
+const auth = require('../../lib/auth');
+const { fail, allow } = require('../../lib/errors');
 
 module.exports = async function handler(req, res) {
   try {

@@ -4,6 +4,8 @@
   "private": true,
   "description": "Louvre Studio — personalized 3D galleries with server-side plans and billing",
   "scripts": {
+    "build": "node -e \"console.log('Static site: no build step required')\"",
+    "vercel-build": "npm run build",
     "test": "node tests/run.js",
     "dev": "vercel dev",
     "check": "node --check js/app.js && node --check js/auth.js && node --check js/data.js && node --check js/editor.js && node --check js/gallery-viewer.js && node --check js/gallery.js && node --check js/museum.js"

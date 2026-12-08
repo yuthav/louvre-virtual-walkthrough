@@ -39,8 +39,9 @@ All application tasks from `docs/plans/2026-12-02-personalized-galleries-plan.md
 2. **Environment variables** — all keys in `.env.example` must be set for Production, Preview and Development.
 3. **Stripe prices and webhook** — create the $10 and $25 recurring prices, set `STRIPE_PRICE_CREATOR` / `STRIPE_PRICE_STUDIO`, and register `POST /api/stripe/webhook` with the signing secret in `STRIPE_WEBHOOK_SECRET`.
 4. **Legal review** — the three drafted legal pages contain real-looking placeholders and must be reviewed by counsel before launch.
-5. **Blob REST client** — `api/_lib/blob.js` uses `BLOB_BASE_URL` + token. Confirm the store URL format against the Vercel Blob instance during Preview; if the REST shape differs, swap in the `@vercel/blob` SDK without changing the route contract.
-6. **Webhook raw body** — `api/stripe/webhook.js` verifies a raw body when the platform supplies one and otherwise reconstructs it from the parsed JSON. Confirm signature verification in Preview; if Stripe rejects it, configure the route to expose raw bytes.
+5. **Function count** — the first deploy attempt failed because the Hobby plan allows 12 Serverless Functions and the app had 18 route files. All routes now live under `server/routes/` behind one dispatcher, `api/[[...path]].js`, so the deployment uses a single function with no front-end changes.
+6. **Blob REST client** — `server/lib/blob.js` uses `BLOB_BASE_URL` + token. Confirm the store URL format against the Vercel Blob instance during Preview; if the REST shape differs, swap in the `@vercel/blob` SDK without changing the route contract.
+7. **Webhook raw body** — `server/routes/stripe/webhook.js` verifies a raw body when the platform supplies one and otherwise reconstructs it from the parsed JSON. Confirm signature verification in Preview; if Stripe rejects it, configure the route to expose raw bytes.
 
 ## Designed but not built
 

@@ -1,5 +1,5 @@
 module.exports = async function run(h) {
-  const A = require(h.ROOT + '/api/_lib/assets.js');
+  const A = require(h.ROOT + '/server/lib/assets.js');
   const tinyJpeg = Buffer.from([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0x61, 0x62, 0xFF, 0xD9]);
   h.assert.deepEqual(A.stripMetadata(tinyJpeg, 'image/jpeg').subarray(0, 2), Buffer.from([0xFF, 0xD8]));
 

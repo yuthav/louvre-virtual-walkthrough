@@ -1,8 +1,8 @@
 const crypto = require('node:crypto');
-const db = require('./_lib/db');
-const a = require('./_lib/auth');
-const C = require('./_lib/consent');
-const { apiError, fail } = require('./_lib/errors');
+const db = require('../lib/db');
+const a = require('../lib/auth');
+const C = require('../lib/consent');
+const { apiError, fail } = require('../lib/errors');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

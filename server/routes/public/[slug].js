@@ -1,6 +1,6 @@
-const db = require('../_lib/db');
-const G = require('../_lib/gallery');
-const { fail, allow, apiError } = require('../_lib/errors');
+const db = require('../../lib/db');
+const G = require('../../lib/gallery');
+const { fail, allow, apiError } = require('../../lib/errors');
 
 module.exports = async function handler(req, res) {
   try {

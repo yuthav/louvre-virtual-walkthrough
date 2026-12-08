@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/g/:slug", "destination": "/index.html" },
     { "source": "/studio", "destination": "/index.html" }

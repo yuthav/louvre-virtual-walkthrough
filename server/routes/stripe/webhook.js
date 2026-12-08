@@ -1,6 +1,6 @@
-const db = require('../_lib/db');
-const B = require('../_lib/billing');
-const { fail, allow, apiError } = require('../_lib/errors');
+const db = require('../../lib/db');
+const B = require('../../lib/billing');
+const { fail, allow, apiError } = require('../../lib/errors');
 
 const EVENTS = new Set([
   'checkout.session.completed',
