@@ -8,6 +8,6 @@
     "vercel-build": "npm run build",
     "test": "node tests/run.js",
     "dev": "vercel dev",
-    "check": "node --check js/app.js && node --check js/auth.js && node --check js/data.js && node --check js/editor.js && node --check js/gallery-viewer.js && node --check js/gallery.js && node --check js/museum.js && node --check server/lib/country.js && node --check server/routes/me.js && node --check server/routes/signup.js && node --check api/[[...path]].js"
+    "check": "node --check js/app.js && node --check js/auth.js && node --check js/data.js && node --check js/editor.js && node --check js/gallery-viewer.js && node --check js/gallery.js && node --check js/museum.js && node --check server/lib/country.js && node --check server/lib/blob.js && node --check server/routes/me.js && node --check server/routes/signup.js && node --check api/[[...path]].js"
   }
 }

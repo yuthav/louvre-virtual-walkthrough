@@ -55,9 +55,11 @@ async function storePhoto(userId, galleryId, bytes, mime) {
   const cleaned = stripMetadata(bytes, mime);
   const id = 'ast_' + crypto.randomUUID().replace(/-/g, '');
   const path = 'galleries/' + userId + '/' + galleryId + '/' + id;
-  await blob.put(path, cleaned, mime);
+  const stored = await blob.put(path, cleaned, mime);
+  /* Vercel Blob may append a suffix; always store the path it returned. */
+  const storedPath = (stored && stored.pathname) || path;
   const record = {
-    id, ownerId: userId, galleryId, path,
+    id, ownerId: userId, galleryId, path: storedPath,
     bytes: cleaned.length, mime, createdAt: new Date().toISOString()
   };
   await db.hset(KEY, id, JSON.stringify(record));
