@@ -7,7 +7,7 @@ A browser-based 3D Louvre walkthrough with a **Gallery Studio**: signed-in users
 ## What is built
 
 - **Auth gate** — email sign-up/sign-in, server-side scrypt hashes, HttpOnly signed cookies, age confirmation and separate, versioned, evidenced consents.
-- **Personal starter gallery** — choose a country at signup or let the site detect it from your connection; free accounts begin with a gallery of curated works from that country (G20, plus a random European set for the EU), editable at any time.
+- **Personal starter gallery** — choose a country at signup or let the site detect it from your connection; free accounts begin with a gallery of four curated works from that country (G20, plus a random European set for the EU), with a curator's note. Click any label to remove it or use **Make this gallery mine** to clear the curation and start with an empty room.
 - **Curated tour** — five procedurally built Louvre galleries, 15 works, keyboard navigation, minimap and discovery tracking.
 - **Gallery Studio** at `/studio` (or the ✦ button) — create a free gallery or a paid one via Stripe Checkout, rename it, add rooms and floors, change wall colours and preset decor, upload photos into wall slots, publish/unpublish a share link.
 - **Public galleries** at `/g/<slug>` — read-only 3D view, no account required, no edit controls, no private fields.
@@ -38,7 +38,7 @@ Environment variables (Vercel Project Settings → Environment Variables, all en
 npm test
 ```
 
-`tests/run.js` runs 18 named contract test files against local mocks for Redis, Blob and Stripe: config, contract, helper stubs, db, entitlements, signup consent, country detection and starter galleries, consent records, galleries, public access, billing, assets, data rights, editor UI, renderer, public UI, legal pages and production headers. `tests/walkthrough.md` is the manual 22-step launch script. A live deployment still requires the inputs listed in `docs/2026-12-03-deployment-status.md`.
+`tests/run.js` runs 19 named contract test files against local mocks for Redis, Blob and Stripe: config, contract, helper stubs, db, entitlements, signup consent, country detection and starter galleries, starter curation and conversion, consent records, galleries, public access, billing, assets, data rights, editor UI, renderer, public UI, legal pages and production headers. `tests/walkthrough.md` is the manual 22-step launch script. A live deployment still requires the inputs listed in `docs/2026-12-03-deployment-status.md`.
 
 ## Deploy to Vercel
 

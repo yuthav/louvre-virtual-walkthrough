@@ -11,6 +11,8 @@
   let readOnly = false;
   let hostId = null;
 
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
   const WALL = new T.MeshStandardMaterial({ color: 0xF1EEE4, roughness: .95 });
   const FLOOR = new T.MeshStandardMaterial({ color: 0x2B3E68, roughness: .8 });
   const TRIM = new T.MeshStandardMaterial({ color: 0xC8102E, roughness: .4, metalness: .5 });
@@ -37,6 +39,9 @@
     c.fillStyle = '#B9C4D8';
     c.font = '600 15px Georgia, serif';
     c.fillText('THE PRIVATE COLLECTION', 32, 62);
+    c.fillStyle = '#D8B15A';
+    c.font = '600 13px Arial, sans-serif';
+    c.fillText('CURATED · ' + String(photo.country || 'COLLECTION'), 32, 90);
     c.fillStyle = '#F7F4EC';
     c.font = 'italic 30px Georgia, serif';
     const words = String(photo.title || 'Untitled').split(' ');
@@ -164,7 +169,8 @@
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
     build(); resize(); bind(); loop();
+    if (doc.starter && doc.curatorNote && window.LouvreUI && window.LouvreUI.toast) {
+      window.LouvreUI.toast('<b>' + esc(doc.name) + '</b> — ' + esc(doc.curatorNote));
+    }
   }
-
-  window.LouvreGalleryViewer = { open: open };
 })();

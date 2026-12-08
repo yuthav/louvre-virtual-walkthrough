@@ -18,6 +18,7 @@ module.exports = async function handler(req, res) {
           list.push({
             id: doc.id, name: doc.name, plan: E.planForGallery(sub, doc.id),
             status: doc.status, published: !!doc.published, slug: doc.slug,
+            starter: !!doc.starter, country: doc.country || null, curatorNote: doc.curatorNote || null,
             rooms: G.countRooms(doc), floors: G.countFloors(doc), photos: G.countPhotos(doc),
             updatedAt: doc.updatedAt
           });

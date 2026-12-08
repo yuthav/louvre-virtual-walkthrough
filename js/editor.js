@@ -62,7 +62,9 @@
     const limits = planInfo(current.plan);
     $('studio-kicker').textContent = (current.plan || 'free').toUpperCase() + ' PLAN · ' + (current.status || 'active').toUpperCase();
     $('studio-name').textContent = current.name;
-    $('studio-desc').textContent = 'Customise the walls, place your photos and share a read-only walkthrough.';
+    $('studio-desc').textContent = current.starter && current.curatorNote
+      ? current.curatorNote
+      : 'Customise the walls, place your photos and share a read-only walkthrough.';
     const states = [
       ['Rooms', flatRooms(current).length, limits.rooms],
       ['Floors', (current.floors || []).length, limits.floors],
@@ -121,19 +123,42 @@
     const slots = Array.from({ length: 5 }, (_, i) => {
       const photo = (target.room.photos || [])[i];
       const label = photo ? (photo.title ? photo.title + (photo.artist ? ' — ' + photo.artist : '') : photo.assetId) : 'Empty slot';
-      return '<span class="slot ' + (photo ? 'full' : '') + '" title="' + esc(label) + '">' + (photo ? (photo.starter ? '◇' : '▣') : '·') + '</span>';
+      return '<button type="button" class="slot ' + (photo ? 'full' : '') + '" data-slot="' + i + '" title="' + esc(photo ? label + ' — click to remove' : 'Empty slot') + '">' + (photo ? (photo.starter ? '◇' : '▣') : '·') + '</button>';
     }).join('');
+    const claim = current.starter
+      ? '<button type="button" class="studio-claim" id="studio-claim">MAKE THIS GALLERY MINE — CLEAR CURATED WORKS</button>'
+      : '';
     $('studio-detail').innerHTML = '<div class="studio-detail-body"><h4>' + esc(target.room.name) + '</h4>' +
       '<div class="studio-row"><span>Floor</span><strong>' + target.floor + '</strong></div>' +
       '<div class="studio-row"><span>Photos placed</span><strong>' + (target.room.photos || []).length + '</strong></div>' +
       '<div style="margin-top:10px;color:var(--muted)">Wall colour</div><div class="swatches">' + palettes + '</div>' +
       '<div style="margin-top:10px;color:var(--muted)">Wall decor</div><select id="studio-decor" class="select-mini">' + decors + '</select>' +
-      '<div style="margin-top:10px;color:var(--muted)">Photo slots</div><div class="slots">' + slots + '</div></div>';
+      '<div style="margin-top:10px;color:var(--muted)">Photo slots</div><div class="slots">' + slots + '</div>' + claim + '</div>';
     $('studio-detail').querySelectorAll('.swatch').forEach((el) => el.onclick = async () => {
       target.room.wall = el.dataset.wall;
       await persist('Wall colour changed.');
     });
     $('studio-decor').onchange = async (e) => { target.room.decor = e.target.value; await persist('Wall decor changed.'); };
+    $('studio-detail').querySelectorAll('.slot.full').forEach((el) => { el.onclick = async () => {
+      const i = Number(el.dataset.slot);
+      const photo = (target.room.photos || [])[i];
+      if (!photo) return;
+      if (photo.assetId) {
+        try { await window.LouvreStudio.deleteAsset(photo.assetId); await loadCurrent(); note('Photo removed.', 'good'); }
+        catch (err) { note(err.message || 'Could not remove the photo.', 'err'); }
+      } else {
+        target.room.photos.splice(i, 1);
+        await persist('Curated work removed.');
+      }
+    }; });
+    const claimBtn = $('studio-claim');
+    if (claimBtn) claimBtn.onclick = async () => {
+      for (const floor of current.floors || []) {
+        for (const room of floor.rooms || []) room.photos = (room.photos || []).filter((p) => !p.starter);
+      }
+      current.starter = false;
+      await persist('Your gallery is yours now — curated labels cleared.');
+    };
   }
 
   function renderPublish() {

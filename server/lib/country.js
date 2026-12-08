@@ -13,7 +13,8 @@ const G20 = {
     works: [
       ['Composición', 'Xul Solar'],
       ['Juanito Laguna', 'Antonio Berni'],
-      ['La ciudad', 'Xul Solar']
+      ['La ciudad', 'Xul Solar'],
+      ['Retrato', 'Antonio Berni']
     ]
   },
   AU: {
@@ -22,7 +23,8 @@ const G20 = {
     works: [
       ['Dot Painting', 'Aboriginal tradition'],
       ['Bush Medicine', 'Aboriginal tradition'],
-      ['The Dreaming', 'Aboriginal tradition']
+      ['The Dreaming', 'Aboriginal tradition'],
+      ['Mountain Forest', 'Aboriginal tradition']
     ]
   },
   BR: {
@@ -31,7 +33,8 @@ const G20 = {
     works: [
       ['Abaporu', 'Tarsila do Amaral'],
       ['A Lua', 'Tarsila do Amaral'],
-      ['O Homem', 'Tarsila do Amaral']
+      ['O Homem', 'Tarsila do Amaral'],
+      ['The Fish', 'Tarsila do Amaral']
     ]
   },
   CA: {
@@ -40,7 +43,8 @@ const G20 = {
     works: [
       ['North Shore, Lake Superior', 'Lawren Harris'],
       ['The West Wind', 'Tom Thomson'],
-      ['Northerly Island', 'Lawren Harris']
+      ['Northerly Island', 'Lawren Harris'],
+      ['Northern River', 'Tom Thomson']
     ]
   },
   CN: {
@@ -49,7 +53,8 @@ const G20 = {
     works: [
       ['Along the River During the Qingming Festival', 'Zhang Zeduan'],
       ['A Thousand Li of Rivers and Mountains', 'Wang Ximeng'],
-      ['Early Spring', 'Guo Xi']
+      ['Early Spring', 'Guo Xi'],
+      ['Travelers among Mountains and Streams', 'Fan Kuan']
     ]
   },
   DE: {
@@ -58,7 +63,8 @@ const G20 = {
     works: [
       ['Self-Portrait', 'Albrecht Dürer'],
       ['Wanderer above the Sea of Fog', 'Caspar David Friedrich'],
-      ['The Ambassadors', 'Hans Holbein the Younger']
+      ['The Ambassadors', 'Hans Holbein the Younger'],
+      ['The Four Apostles', 'Albrecht Dürer']
     ]
   },
   FR: {
@@ -77,7 +83,8 @@ const G20 = {
     works: [
       ['The Fighting Temeraire', 'J. M. W. Turner'],
       ['The Hay Wain', 'John Constable'],
-      ['The Age of Bronze', 'Auguste Rodin']
+      ['The Age of Bronze', 'Auguste Rodin'],
+      ['Mr. and Mrs. Andrews', 'Thomas Gainsborough']
     ]
   },
   IN: {
@@ -86,7 +93,8 @@ const G20 = {
     works: [
       ['Jahangir and the Elephant', 'Mughal school'],
       ['Akbar and the Elephant', 'Mughal school'],
-      ['Shah Jahan on Horseback', 'Mughal school']
+      ['Shah Jahan on Horseback', 'Mughal school'],
+      ['Babur and His Court', 'Mughal school']
     ]
   },
   ID: {
@@ -95,7 +103,8 @@ const G20 = {
     works: [
       ['The Lion Hunting', 'Raden Saleh'],
       ['Javanese Landscape', 'Raden Saleh'],
-      ['Wayang Shadow Play', 'Indonesian tradition']
+      ['Wayang Shadow Play', 'Indonesian tradition'],
+      ['The Arrest of Pangeran Diponegoro', 'Raden Saleh']
     ]
   },
   IT: {
@@ -104,7 +113,8 @@ const G20 = {
     works: [
       ['David', 'Michelangelo'],
       ['Lady with an Ermine', 'Leonardo da Vinci'],
-      ['Madonna della Sedia', 'Raphael']
+      ['Madonna della Sedia', 'Raphael'],
+      ['The School of Athens', 'Raphael']
     ]
   },
   JP: {
@@ -113,7 +123,8 @@ const G20 = {
     works: [
       ['The Great Wave off Kanagawa', 'Katsushika Hokusai'],
       ['Fifty-Three Stations of the Tōkaidō', 'Utagawa Hiroshige'],
-      ['The Dream of the Fisherman’s Wife', 'Katsushika Hokusai']
+      ['The Dream of the Fisherman’s Wife', 'Katsushika Hokusai'],
+      ['Red Fuji', 'Katsushika Hokusai']
     ]
   },
   KR: {
@@ -122,7 +133,8 @@ const G20 = {
     works: [
       ['Tiger and Magpie', 'Minhwa tradition'],
       ['Celadon Vase', 'Goryeo dynasty'],
-      ['Mountains and Streams', 'Joseon ink painting']
+      ['Mountains and Streams', 'Joseon ink painting'],
+      ['Fish and Water', 'Joseon ink painting']
     ]
   },
   MX: {
@@ -131,7 +143,8 @@ const G20 = {
     works: [
       ['Self-Portrait with Thorn Necklace', 'Frida Kahlo'],
       ['The Two Fridas', 'Frida Kahlo'],
-      ['Detroit Industry', 'Diego Rivera']
+      ['Detroit Industry', 'Diego Rivera'],
+      ['Man, Controller of the Universe', 'Diego Rivera']
     ]
   },
   RU: {
@@ -140,7 +153,8 @@ const G20 = {
     works: [
       ['Ivan the Terrible and the Monk', 'Ilya Repin'],
       ['The Demon', 'Mikhail Vrubel'],
-      ['Barge Haulers on the Volga', 'Ilya Repin']
+      ['Barge Haulers on the Volga', 'Ilya Repin'],
+      ['Portrait of a Woman', 'Ilya Repin']
     ]
   },
   SA: {
@@ -149,7 +163,8 @@ const G20 = {
     works: [
       ['Qur’anic Calligraphy', 'Sana’i ibn Malik'],
       ['Arabesque Ornament', 'Islamic tradition'],
-      ['The Mihrab', 'Islamic architecture']
+      ['The Mihrab', 'Islamic architecture'],
+      ['Geometric Kufic Script', 'Islamic tradition']
     ]
   },
   TR: {
@@ -158,7 +173,8 @@ const G20 = {
     works: [
       ['The Kiss', 'Osman Hamdi Bey'],
       ['The Weapons Merchant', 'Osman Hamdi Bey'],
-      ['Ottoman Miniature', 'Ottoman tradition']
+      ['Ottoman Miniature', 'Ottoman tradition'],
+      ['Woman with a Tulip', 'Ottoman tradition']
     ]
   },
   US: {
@@ -177,7 +193,8 @@ const G20 = {
     works: [
       ['Drawings for Projection', 'William Kentridge'],
       ['The Refusal of Time', 'William Kentridge'],
-      ['Ndebele Pattern', 'Ndebele tradition']
+      ['Ndebele Pattern', 'Ndebele tradition'],
+      ['Johannesburg Sketch', 'William Kentridge']
     ]
   }
 };
@@ -190,10 +207,22 @@ const EU_ONLY = new Set([
 
 /* European pool used for the random EU starter. */
 const EU_POOL = [
-  { name: 'European Masters', works: [['The Night Watch', 'Rembrandt'], ['Girl with a Pearl Earring', 'Johannes Vermeer'], ['Madonna della Sedia', 'Raphael']] },
-  { name: 'Masters of the North', works: [['The Ambassadors', 'Hans Holbein the Younger'], ['Wanderer above the Sea of Fog', 'Caspar David Friedrich'], ['Self-Portrait', 'Albrecht Dürer']] },
-  { name: 'European Light', works: [['The Fighting Temeraire', 'J. M. W. Turner'], ['The Hay Wain', 'John Constable'], ['The Starry Night', 'Vincent van Gogh']] },
-  { name: 'The Old Masters', works: [['The Arnolfini Portrait', 'Jan van Eyck'], ['The Dance', 'Jean-Honoré Fragonard'], ['The Swing', 'Jean-Honoré Fragonard']] }
+  {
+    name: 'European Masters',
+    works: [['The Night Watch', 'Rembrandt'], ['Girl with a Pearl Earring', 'Johannes Vermeer'], ['Madonna della Sedia', 'Raphael'], ['The Milkmaid', 'Johannes Vermeer']]
+  },
+  {
+    name: 'Masters of the North',
+    works: [['The Ambassadors', 'Hans Holbein the Younger'], ['Wanderer above the Sea of Fog', 'Caspar David Friedrich'], ['Self-Portrait', 'Albrecht Dürer'], ['Knight, Death and the Devil', 'Albrecht Dürer']]
+  },
+  {
+    name: 'European Light',
+    works: [['The Fighting Temeraire', 'J. M. W. Turner'], ['The Hay Wain', 'John Constable'], ['The Starry Night', 'Vincent van Gogh'], ['Sunflowers', 'Vincent van Gogh']]
+  },
+  {
+    name: 'The Old Masters',
+    works: [['The Arnolfini Portrait', 'Jan van Eyck'], ['The Dance', 'Jean-Honoré Fragonard'], ['The Swing', 'Jean-Honoré Fragonard'], ['The Wedding at Cana', 'Paolo Veronese']]
+  }
 ];
 
 const ISO2 = /^[A-Z]{2}$/;
@@ -226,9 +255,17 @@ function fromRequest(req, explicit) {
 }
 
 function starterFor(country) {
-  if (country === 'EU') return JSON.parse(JSON.stringify(EU_POOL[Math.floor(Math.random() * EU_POOL.length)]));
+  if (country === 'EU') {
+    const picked = JSON.parse(JSON.stringify(EU_POOL[Math.floor(Math.random() * EU_POOL.length)]));
+    picked.curatorNote = 'A European selection, chosen for you. These are labels, not originals — replace any work with your own photograph.';
+    return picked;
+  }
   const entry = G20[country] || G20[FR_FALLBACK];
-  return { name: entry.gallery, works: JSON.parse(JSON.stringify(entry.works)) };
+  return {
+    name: entry.gallery,
+    works: JSON.parse(JSON.stringify(entry.works)),
+    curatorNote: 'A curator’s introduction to ' + entry.name + '. These are labels, not originals — replace any work with your own photograph.'
+  };
 }
 
 /* Seed a newly-created free gallery with the country's starter works. */
@@ -239,6 +276,7 @@ function seedGallery(doc, country) {
   doc.starter = true;
   doc.country = key;
   doc.starterSet = starter.name;
+  doc.curatorNote = starter.curatorNote;
   const room = doc.floors && doc.floors[0] && doc.floors[0].rooms && doc.floors[0].rooms[0];
   if (room) {
     room.name = 'Featured Works';

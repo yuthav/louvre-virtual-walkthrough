@@ -30,6 +30,10 @@ module.exports = async function handler(req, res) {
       const check = G.validateGalleryDocument(candidate, limits);
       if (!check.ok) throw apiError(check.errors[0], 'This gallery exceeds its plan limits.');
       const merged = Object.assign({}, candidate, { plan: doc.plan, status: doc.status, id: doc.id, ownerId: doc.ownerId });
+      /* Once the visitor edits the curated document it belongs to them. */
+      if (doc.starter && (candidate.name !== doc.name || JSON.stringify(candidate.floors) !== JSON.stringify(doc.floors))) {
+        merged.starter = false;
+      }
       await G.persist(merged);
       return res.status(200).json({ gallery: merged, plan: plan });
     }

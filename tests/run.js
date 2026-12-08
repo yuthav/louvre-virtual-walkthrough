@@ -10,6 +10,7 @@ const FILES = [
   'entitlement.test.js',
   'signup-consent.test.js',
   'country.test.js',
+  'starter-curation.test.js',
   'consent.test.js',
   'galleries.test.js',
   'public.test.js',
